@@ -317,6 +317,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 10px;
     }
 
     .mileage-val {
@@ -657,7 +658,7 @@
   <!-- ВКЛАДКА 3: СТАТИСТИКА -->
   <div id="page-stats" class="tab-page">
     <div class="page-title">Статистика и пробег</div>
-    <div class="page-sub">Фиксация пробега по дням, неделям и месяцам при опросах</div>
+    <div class="page-sub">Пробег по дням, неделям и месяцам + авторасчёт топлива</div>
 
     <div class="seg-bar">
       <button id="seg-day" class="seg-btn active" onclick="setPeriod('day')">День</button>
@@ -729,7 +730,7 @@
   <!-- ВКЛАДКА 4: НАСТРОЙКИ -->
   <div id="page-settings" class="tab-page">
     <div class="page-title">Настройки</div>
-    <div class="page-sub">Параметры приложения и доступа вне Telegram</div>
+    <div class="page-sub">Параметры автомобиля, расхода топлива и доступа</div>
 
     <div class="kv-card">
       <div class="kv-row">
@@ -745,10 +746,23 @@
         <span id="setDeviceId" class="kv-val">868613068893180</span>
       </div>
       <div class="kv-row">
+        <span class="kv-label">Расход на 100 км</span>
+        <span id="setConsumption" class="kv-val">11.0 л</span>
+      </div>
+      <div class="kv-row">
+        <span class="kv-label">Цена бензина (авто)</span>
+        <span id="setFuelPrice" class="kv-val">—</span>
+      </div>
+      <div class="kv-row">
         <span class="kv-label">Режим запуска</span>
         <span id="setAuthMode" class="kv-val">—</span>
       </div>
     </div>
+
+    <button class="action-list-btn" onclick="editConsumption()">
+      <span>Изменить расход топлива (л / 100 км)</span>
+      <span>›</span>
+    </button>
 
     <button class="action-list-btn" onclick="editAccessKey()">
       <span>Указать / сменить ключ доступа (APP_ACCESS_KEY)</span>
@@ -799,6 +813,7 @@
   <script>
     const BACKEND_URL = "https://script.google.com/macros/s/AKfycbwBGWhA7FL4qNTNl8borEfUHfmnv0O-bsR_Ld3vgEUqtyx7tMZ338HOUa0uiQwtx9xeaw/exec";
     const STORAGE_KEY = "starline_app_access_key";
+    const CONSUMPTION_KEY = "starline_fuel_consumption";
 
     const tg = window.Telegram && window.Telegram.WebApp;
     const hasInitData = Boolean(tg && tg.initData && String(tg.initData).trim().length > 0);
@@ -810,6 +825,13 @@
     document.getElementById("setAuthMode").textContent = hasInitData
       ? "Telegram Mini App (initData)"
       : "Браузер / PWA (APP_ACCESS_KEY)";
+
+    function getConsumption() {
+      const n = Number(localStorage.getItem(CONSUMPTION_KEY) || 11.0);
+      return !Number.isNaN(n) && n > 0 && n < 50 ? n : 11.0;
+    }
+
+    document.getElementById("setConsumption").textContent = `${getConsumption().toFixed(1)} л`;
 
     let state = {
       armed: true,
@@ -853,6 +875,21 @@
 
     function toggleBox(id) {
       document.getElementById(id).classList.toggle("open");
+    }
+
+    function editConsumption() {
+      const cur = getConsumption();
+      const entered = window.prompt("Средний расход на 100 км (л):", String(cur));
+      if (entered === null) return;
+      const n = Number(String(entered).replace(",", "."));
+      if (Number.isNaN(n) || n <= 0 || n >= 50) {
+        showToast("Введите корректный расход, например 11.0");
+        return;
+      }
+      localStorage.setItem(CONSUMPTION_KEY, String(n));
+      document.getElementById("setConsumption").textContent = `${n.toFixed(1)} л`;
+      showToast("Расход обновлён, пересчитываем...");
+      fetchStatus(false);
     }
 
     function editAccessKey() {
@@ -901,25 +938,33 @@
       let title = "Пробег за сегодня";
       let keyStr = stats.dayKey || "—";
       let histMap = stats.historyDays || {};
+      let fuelObj = stats.dayFuel || { liters: 0, cost: 0 };
 
       if (p === "week") {
         val = Number(stats.weekKm || 0);
         title = "Пробег за неделю";
         keyStr = stats.weekKey || "—";
         histMap = stats.historyWeeks || {};
+        fuelObj = stats.weekFuel || { liters: 0, cost: 0 };
       } else if (p === "month") {
         val = Number(stats.monthKm || 0);
         title = "Пробег за месяц";
         keyStr = stats.monthKey || "—";
         histMap = stats.historyMonths || {};
+        fuelObj = stats.monthFuel || { liters: 0, cost: 0 };
       } else {
         val = Number(stats.dayKm || 0);
       }
 
+      const price = Number(stats.fuelPrice || 258);
+      const grade = stats.fuelGrade || "АИ-92";
+      document.getElementById("setFuelPrice").textContent = `${grade} · ${price} ₸/л`;
+
       document.getElementById("periodTitle").textContent = title;
       document.getElementById("periodMileageVal").textContent = `${val.toFixed(1)} км`;
       document.getElementById("totalMileageVal").textContent = `${Number(stats.totalKm || 0).toFixed(1)} км`;
-      document.getElementById("periodKeyLabel").textContent = `Период: ${keyStr}`;
+      document.getElementById("periodKeyLabel").textContent =
+        `${grade} · ${price} ₸/л · ${Number(fuelObj.liters || 0).toFixed(1)} л (~${Number(fuelObj.cost || 0).toLocaleString("ru-RU")} ₸)`;
 
       const keys = Object.keys(histMap).sort().reverse().slice(0, 7);
       const listEl = document.getElementById("mileageHistoryList");
@@ -928,8 +973,14 @@
         return;
       }
 
+      const cons = Number(stats.fuelConsumption || getConsumption());
       listEl.innerHTML = keys
-        .map((k) => `<div style="display:flex;justify-content:space-between;"><span style="color:var(--muted);">${k}</span><strong>${Number(histMap[k] || 0).toFixed(1)} км</strong></div>`)
+        .map((k) => {
+          const km = Number(histMap[k] || 0);
+          const liters = ((km * cons) / 100).toFixed(1);
+          const cost = Math.round(Number(liters) * price).toLocaleString("ru-RU");
+          return `<div style="display:flex;justify-content:space-between;"><span style="color:var(--muted);">${k}</span><strong>${km.toFixed(1)} км · ${liters} л (~${cost} ₸)</strong></div>`;
+        })
         .join("");
     }
 
@@ -1026,7 +1077,11 @@
     }
 
     async function callBackend(action, onSuccess) {
-      const payload = { action };
+      const payload = {
+        action,
+        fuelConsumption: getConsumption()
+      };
+
       if (hasInitData) {
         payload.initData = String(tg.initData).trim();
       } else {
