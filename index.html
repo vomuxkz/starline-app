@@ -55,6 +55,8 @@
     .step-btn,
     .comfort-main-btn,
     .action-list-btn,
+    .ctrl-card,
+    .map-link-btn,
     .info-card,
     .icon-circle,
     .nav-btn,
@@ -310,6 +312,34 @@
       display: block;
     }
 
+    .map-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+    }
+
+    .map-link-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 12px;
+      border-radius: 11px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--line);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .map-link-btn.accent {
+      background: linear-gradient(145deg, rgba(16, 185, 129, 0.25), rgba(6, 95, 70, 0.35));
+      border-color: rgba(110, 231, 183, 0.4);
+      color: #a7f3d0;
+    }
+
     .tab-page {
       display: none;
       padding: 16px;
@@ -331,6 +361,119 @@
       font-size: 12.5px;
       color: var(--muted);
       margin-bottom: 4px;
+    }
+
+    /* Плашки во вкладке Управление */
+    .ctrl-banner {
+      background: linear-gradient(145deg, rgba(28, 34, 48, 0.94), rgba(15, 19, 28, 0.96));
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 13px 15px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .ctrl-banner-title {
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .ctrl-banner-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .ctrl-badge {
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--line);
+      color: #e2e8f0;
+      white-space: nowrap;
+    }
+
+    .ctrl-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .ctrl-card {
+      min-height: 114px;
+      border-radius: 18px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      color: var(--text);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: flex-start;
+      text-align: left;
+      cursor: pointer;
+      transition: transform 0.12s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .ctrl-card:active {
+      transform: scale(0.97);
+    }
+
+    .ctrl-card.success {
+      background: linear-gradient(155deg, rgba(16, 185, 129, 0.22), rgba(16, 20, 30, 0.94));
+      border-color: rgba(110, 231, 183, 0.36);
+    }
+
+    .ctrl-card.danger {
+      background: linear-gradient(155deg, rgba(225, 29, 72, 0.24), rgba(16, 20, 30, 0.94));
+      border-color: rgba(251, 113, 133, 0.38);
+    }
+
+    .ctrl-card.wide {
+      grid-column: 1 / -1;
+      min-height: 76px;
+      flex-direction: row;
+      align-items: center;
+    }
+
+    .ctrl-top {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .ctrl-ico {
+      width: 34px;
+      height: 34px;
+      border-radius: 11px;
+      background: rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #f8fafc;
+    }
+
+    .ctrl-tag {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .ctrl-name {
+      font-size: 14.5px;
+      font-weight: 700;
+      margin-top: 8px;
+    }
+
+    .ctrl-hint {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 2px;
     }
 
     .climate-stage {
@@ -646,11 +789,6 @@
       border-color: rgba(251, 113, 133, 0.35);
     }
 
-    .action-list-btn.success {
-      background: linear-gradient(135deg, rgba(16, 185, 129, 0.22), rgba(6, 95, 70, 0.22));
-      border-color: rgba(110, 231, 183, 0.35);
-    }
-
     .stat-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -896,7 +1034,8 @@
       </div>
 
       <div id="geoBox" class="detail-box">
-        <span id="geoCoords">Координаты не получены</span>
+        <div id="geoCoords">Координаты не получены</div>
+        <div id="geoMapLinks" class="map-actions"></div>
       </div>
 
       <div class="info-card" onclick="toggleBox('statusBox')">
@@ -1026,32 +1165,96 @@
   <!-- ВКЛАДКА 3: УПРАВЛЕНИЕ -->
   <div id="page-control" class="tab-page">
     <div class="page-title">Управление</div>
-    <div class="page-sub">Прямые команды через StarLine WebAPI</div>
+    <div class="page-sub">Быстрые плашки управления через StarLine WebAPI</div>
 
-    <button class="action-list-btn success" onclick="sendCmd('ign_start', 'Запустить двигатель автомобиля?')">
-      <span>Запустить двигатель</span>
-      <span>ign_start</span>
-    </button>
+    <div class="ctrl-banner">
+      <div>
+        <div id="ctrlLiveGuard" class="ctrl-banner-title">Охрана включена · ДВС выкл</div>
+        <div id="ctrlLiveMeta" class="ctrl-banner-sub">АКБ -- V · Салон --°C</div>
+      </div>
+      <span id="ctrlLivePill" class="ctrl-badge">ГОТОВ</span>
+    </div>
 
-    <button class="action-list-btn danger" onclick="sendCmd('ign_stop', 'Остановить двигатель?')">
-      <span>Остановить двигатель</span>
-      <span>ign_stop</span>
-    </button>
+    <div class="ctrl-grid">
+      <button class="ctrl-card success" onclick="sendCmd('ign_start', 'Запустить двигатель автомобиля?')">
+        <div class="ctrl-top">
+          <div class="ctrl-ico">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M18.36 6.64a9 9 0 1 1-12.73 0"></path>
+              <line x1="12" y1="2" x2="12" y2="12"></line>
+            </svg>
+          </div>
+          <span class="ctrl-tag">Автозапуск</span>
+        </div>
+        <div>
+          <div class="ctrl-name">Запустить ДВС</div>
+          <div class="ctrl-hint">Прогрев и запуск двигателя</div>
+        </div>
+      </button>
 
-    <button class="action-list-btn" onclick="sendCmd('arm', 'Поставить автомобиль на охрану?')">
-      <span>Поставить на охрану</span>
-      <span>arm</span>
-    </button>
+      <button class="ctrl-card danger" onclick="sendCmd('ign_stop', 'Остановить двигатель?')">
+        <div class="ctrl-top">
+          <div class="ctrl-ico">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="6" y="6" width="12" height="12" rx="2"></rect>
+            </svg>
+          </div>
+          <span class="ctrl-tag">Остановка</span>
+        </div>
+        <div>
+          <div class="ctrl-name">Остановить ДВС</div>
+          <div class="ctrl-hint">Выключить работающий мотор</div>
+        </div>
+      </button>
 
-    <button class="action-list-btn" onclick="sendCmd('disarm', 'Снять автомобиль с охраны?')">
-      <span>Снять с охраны</span>
-      <span>disarm</span>
-    </button>
+      <button class="ctrl-card" onclick="sendCmd('arm', 'Поставить автомобиль на охрану?')">
+        <div class="ctrl-top">
+          <div class="ctrl-ico">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="11" width="18" height="11" rx="2"></rect>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+            </svg>
+          </div>
+          <span class="ctrl-tag">Замки</span>
+        </div>
+        <div>
+          <div class="ctrl-name">Закрыть и охрана</div>
+          <div class="ctrl-hint">Поставить авто под охрану</div>
+        </div>
+      </button>
 
-    <button class="action-list-btn" onclick="fetchStatus(true)">
-      <span>Обновить телеметрию сейчас</span>
-      <span>status</span>
-    </button>
+      <button class="ctrl-card" onclick="sendCmd('disarm', 'Снять автомобиль с охраны?')">
+        <div class="ctrl-top">
+          <div class="ctrl-ico">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="11" width="18" height="11" rx="2"></rect>
+              <path d="M7 11V7a5 5 0 0 1 9.9-1"></path>
+            </svg>
+          </div>
+          <span class="ctrl-tag">Доступ</span>
+        </div>
+        <div>
+          <div class="ctrl-name">Открыть и снять</div>
+          <div class="ctrl-hint">Снять с охраны и отпереть</div>
+        </div>
+      </button>
+
+      <button class="ctrl-card wide" onclick="fetchStatus(true)">
+        <div style="display:flex;align-items:center;gap:12px;">
+          <div class="ctrl-ico">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="23 4 23 10 17 10"></polyline>
+              <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+            </svg>
+          </div>
+          <div>
+            <div class="ctrl-name" style="margin-top:0;">Обновить телеметрию</div>
+            <div class="ctrl-hint">Свежие данные, пробег и координаты</div>
+          </div>
+        </div>
+        <span class="ctrl-tag">Сейчас ›</span>
+      </button>
+    </div>
   </div>
 
   <!-- ВКЛАДКА 4: СТАТИСТИКА -->
@@ -1108,6 +1311,7 @@
         <span class="kv-label">Координаты (Lat, Lon)</span>
         <span id="stCoords" class="kv-val">—</span>
       </div>
+      <div id="statsMapLinks" class="map-actions" style="margin-top:0;"></div>
       <div class="kv-row">
         <span class="kv-label">Сигналы GSM / GPS</span>
         <span id="stSignals" class="kv-val">—</span>
@@ -1262,7 +1466,8 @@
       busy: false,
       lastDevice: null,
       mileageStats: null,
-      period: "day"
+      period: "day",
+      lastCoords: null
     };
     let toastTimer = null;
 
@@ -1272,6 +1477,24 @@
       el.classList.add("show");
       if (toastTimer) clearTimeout(toastTimer);
       toastTimer = setTimeout(() => el.classList.remove("show"), 3200);
+    }
+
+    function openExternalUrl(url) {
+      if (tg && tg.openLink) {
+        tg.openLink(url);
+      } else {
+        window.open(url, "_blank", "noopener,noreferrer");
+      }
+    }
+
+    function renderMapButtons(lat, lon) {
+      if (lat === null || lon === null) return "";
+      const gUrl = `https://maps.google.com/?q=${lat},${lon}`;
+      const dUrl = `https://2gis.kz/geo/${lon},${lat}`;
+      return `
+        <button type="button" class="map-link-btn accent" onclick="event.stopPropagation(); openExternalUrl('${dUrl}')">2GIS</button>
+        <button type="button" class="map-link-btn" onclick="event.stopPropagation(); openExternalUrl('${gUrl}')">Google Карты</button>
+      `;
     }
 
     function saveClimatePrefs() {
@@ -1411,26 +1634,22 @@
       const p = state.period;
       let val = 0;
       let title = "Пробег за сегодня";
-      let keyStr = stats.dayKey || "—";
       let histMap = stats.historyDays || {};
       let fuelObj = stats.dayFuel || { liters: 0, cost: 0 };
 
       if (p === "week") {
         val = Number(stats.weekKm || 0);
         title = "Пробег за неделю";
-        keyStr = stats.weekKey || "—";
         histMap = stats.historyWeeks || {};
         fuelObj = stats.weekFuel || { liters: 0, cost: 0 };
       } else if (p === "month") {
         val = Number(stats.monthKm || 0);
         title = "Пробег за месяц";
-        keyStr = stats.monthKey || "—";
         histMap = stats.historyMonths || {};
         fuelObj = stats.monthFuel || { liters: 0, cost: 0 };
       } else if (p === "year") {
         val = Number(stats.yearKm || 0);
         title = "Пробег за год";
-        keyStr = stats.yearKey || "—";
         histMap = stats.historyYears || {};
         fuelObj = stats.yearFuel || { liters: 0, cost: 0 };
       } else {
@@ -1486,9 +1705,13 @@
       document.getElementById("stStates").textContent = `${isArmed ? "Охрана" : "Снято"} / ${isRunning ? "ДВС вкл" : "ДВС выкл"}`;
 
       if (pos.x !== undefined && pos.y !== undefined) {
-        document.getElementById("stCoords").textContent = `${Number(pos.y).toFixed(6)}, ${Number(pos.x).toFixed(6)}`;
+        const lat = Number(pos.y).toFixed(6);
+        const lon = Number(pos.x).toFixed(6);
+        document.getElementById("stCoords").textContent = `${lat}, ${lon}`;
+        document.getElementById("statsMapLinks").innerHTML = renderMapButtons(lat, lon);
       } else {
         document.getElementById("stCoords").textContent = "Нет координат";
+        document.getElementById("statsMapLinks").innerHTML = "";
       }
 
       const gsm = common.gsm_lvl !== undefined ? `GSM ${common.gsm_lvl}` : "GSM —";
@@ -1536,15 +1759,24 @@
       document.getElementById("climCabin").textContent = cabinStr;
       document.getElementById("climEngine").textContent = engStr;
 
+      document.getElementById("ctrlLiveGuard").textContent =
+        `${isArmed ? "Охрана включена" : "Охрана снята"} · ${isRunning ? "ДВС вкл" : "ДВС выкл"}`;
+      document.getElementById("ctrlLiveMeta").textContent =
+        `АКБ ${batStr} · Салон ${cabinStr} · ДВС ${engStr}`;
+      document.getElementById("ctrlLivePill").textContent = isRunning ? "ДВС В работе" : (isArmed ? "ПОД ОХРАНОЙ" : "СНЯТО");
+
       document.getElementById("tileClose").classList.toggle("active-red", isArmed);
       document.getElementById("tileOpen").classList.toggle("active-green", !isArmed);
       document.getElementById("tileEngine").classList.toggle("active-green", isRunning);
       document.getElementById("tileEngineLbl").textContent = isRunning ? "Остановить двигатель" : "Запустить двигатель";
 
       if (pos.x !== undefined && pos.y !== undefined) {
-        const coords = `${Number(pos.y).toFixed(6)}, ${Number(pos.x).toFixed(6)}`;
-        document.getElementById("geoSub").textContent = coords;
-        document.getElementById("geoCoords").textContent = `Широта/Долгота: ${coords}`;
+        const lat = Number(pos.y).toFixed(6);
+        const lon = Number(pos.x).toFixed(6);
+        state.lastCoords = { lat, lon };
+        document.getElementById("geoSub").textContent = `${lat}, ${lon}`;
+        document.getElementById("geoCoords").textContent = `Широта/Долгота: ${lat}, ${lon}`;
+        document.getElementById("geoMapLinks").innerHTML = renderMapButtons(lat, lon);
       }
 
       document.getElementById("statusDetails").textContent =
@@ -1559,11 +1791,11 @@
       renderStats(dev, state.mileageStats);
     }
 
-    async function callBackend(action, onSuccess) {
-      const payload = {
+    async function callBackend(action, onSuccess, extraPayload = {}) {
+      const payload = Object.assign({
         action,
         fuelConsumption: getConsumption()
-      };
+      }, extraPayload);
 
       if (hasInitData) {
         payload.initData = String(tg.initData).trim();
@@ -1582,6 +1814,7 @@
       }
 
       state.busy = true;
+      document.getElementById("ctrlLivePill").textContent = "ОТПРАВКА...";
       try {
         const resp = await fetch(BACKEND_URL, {
           method: "POST",
@@ -1594,6 +1827,7 @@
         if (!res || !res.ok) {
           document.getElementById("connDot").classList.add("off");
           document.getElementById("connText").textContent = "Нет связи";
+          document.getElementById("ctrlLivePill").textContent = "ОШИБКА";
           showToast((res && res.error) || "Ошибка выполнения");
           return;
         }
@@ -1602,6 +1836,7 @@
         state.busy = false;
         document.getElementById("connDot").classList.add("off");
         document.getElementById("connText").textContent = "Нет связи";
+        document.getElementById("ctrlLivePill").textContent = "СЕТЬ";
         showToast("Ошибка сети: " + (err && err.message ? err.message : err));
       }
     }
@@ -1616,13 +1851,14 @@
 
     function sendCmd(cmd, question) {
       if (state.busy) return;
+      const extra = (cmd === "ign_start") ? { comfortPrefs } : {};
       const run = () => {
         showToast("Отправка команды...");
         callBackend(cmd, (res) => {
           const info = res && res.result ? JSON.stringify(res.result.response || res.result) : "ok";
           showToast("Ответ: " + info.slice(0, 120));
           setTimeout(() => fetchStatus(false), 3500);
-        });
+        }, extra);
       };
       if (hasInitData && tg && tg.showConfirm) {
         tg.showConfirm(question, (ok) => { if (ok) run(); });
