@@ -1609,8 +1609,9 @@
       if (state.busy) return;
       const run = () => {
         showToast("Отправка команды...");
-        callBackend(cmd, () => {
-          showToast("Команда отправлена");
+        callBackend(cmd, (res) => {
+          const info = res && res.result ? JSON.stringify(res.result.response || res.result) : "ok";
+          showToast("Ответ: " + info.slice(0, 120));
           setTimeout(() => fetchStatus(false), 3500);
         });
       };
