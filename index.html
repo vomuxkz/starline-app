@@ -363,7 +363,6 @@
       margin-bottom: 4px;
     }
 
-    /* Плашки во вкладке Управление */
     .ctrl-banner {
       background: linear-gradient(145deg, rgba(28, 34, 48, 0.94), rgba(15, 19, 28, 0.96));
       border: 1px solid var(--line);
@@ -1260,7 +1259,7 @@
   <!-- ВКЛАДКА 4: СТАТИСТИКА -->
   <div id="page-stats" class="tab-page">
     <div class="page-title">Статистика и пробег</div>
-    <div class="page-sub">Пробег, бензин АИ-92 и сумма по дням, неделям, месяцам и годам</div>
+    <div class="page-sub">Пробег, бензин АИ-92, остаток в баке и одометр</div>
 
     <div class="seg-bar">
       <button id="seg-day" class="seg-btn active" onclick="setPeriod('day')">День</button>
@@ -1277,6 +1276,17 @@
       <div class="mileage-meta">
         <div>Всего учтено: <strong id="totalMileageVal">0.0 км</strong></div>
         <div id="periodKeyLabel">—</div>
+      </div>
+    </div>
+
+    <div class="stat-grid">
+      <div class="stat-box">
+        <div class="stat-k">Остаток топлива в баке</div>
+        <div id="stFuelTank" class="stat-v">—</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-k">Одометр / Учёт</div>
+        <div id="stOdometer" class="stat-v">—</div>
       </div>
     </div>
 
@@ -1629,6 +1639,18 @@
       });
     }
 
+    function fmtFuelTank(ft) {
+      if (!ft || typeof ft !== "object") return "Нет в телеметрии";
+      const parts = [];
+      if (ft.liters !== undefined && ft.liters !== null && !Number.isNaN(Number(ft.liters))) {
+        parts.push(`${Number(ft.liters).toFixed(1)} л`);
+      }
+      if (ft.percent !== undefined && ft.percent !== null && !Number.isNaN(Number(ft.percent))) {
+        parts.push(`${Math.round(Number(ft.percent))}%`);
+      }
+      return parts.length ? parts.join(" · ") : "Нет в телеметрии";
+    }
+
     function renderMileage(ms) {
       const stats = ms || {};
       const p = state.period;
@@ -1665,6 +1687,14 @@
       document.getElementById("totalMileageVal").textContent = `${Number(stats.totalKm || 0).toFixed(1)} км`;
       document.getElementById("periodKeyLabel").textContent =
         `${grade} · сегодня ${price} ₸/л · ${Number(fuelObj.liters || 0).toFixed(1)} л (~${Number(fuelObj.cost || 0).toLocaleString("ru-RU")} ₸)`;
+
+      document.getElementById("stFuelTank").textContent = fmtFuelTank(stats.fuelTank);
+      const odoTxt = stats.odometerKm !== null && stats.odometerKm !== undefined
+        ? `${Number(stats.odometerKm).toLocaleString("ru-RU")} км`
+        : "Нет одометра";
+      const srcMap = { odometer: "одометр", coordinates: "GPS", none: "ожидание" };
+      const srcLbl = srcMap[stats.sourceType] || "—";
+      document.getElementById("stOdometer").textContent = `${odoTxt} · ${srcLbl}`;
 
       const keys = Object.keys(histMap).sort().reverse().slice(0, 12);
       const listEl = document.getElementById("mileageHistoryList");
