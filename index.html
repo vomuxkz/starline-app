@@ -235,22 +235,19 @@
       position: fixed;
       top: 14px;
       left: 50%;
-      transform: translateX(-50%) translateY(-220px);
+      transform: translateX(-50%) translateY(-140px);
       background: #252934;
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.12);
       color: #fff;
-      padding: 11px 15px;
+      padding: 10px 16px;
       border-radius: 12px;
-      font-size: 12px;
-      line-height: 1.4;
+      font-size: 13px;
+      font-weight: 500;
       z-index: 99;
       transition: transform 0.25s ease;
-      max-width: 94%;
-      max-height: 65vh;
-      overflow-y: auto;
-      word-break: break-word;
-      text-align: left;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.55);
+      max-width: 90%;
+      text-align: center;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
     }
 
     .toast.show {
@@ -380,7 +377,7 @@
       el.textContent = msg;
       el.classList.add("show");
       if (toastTimer) clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => el.classList.remove("show"), 9000);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 3000);
     }
 
     function setBusy(isBusy) {
@@ -389,16 +386,39 @@
       document.getElementById("btnArm").disabled = isBusy;
     }
 
+    function formatTemp(val) {
+      if (val === undefined || val === null || val === "") return "--°";
+      const num = Number(val);
+      if (Number.isNaN(num)) return "--°";
+      return `${num > 0 ? "+" : ""}${num}°`;
+    }
+
+    function formatBattery(val) {
+      if (val === undefined || val === null || val === "") return "-- V";
+      const num = Number(val);
+      if (Number.isNaN(num)) return "-- V";
+      return `${num.toFixed(1)} V`;
+    }
+
     function renderUI(raw) {
       const dev = (raw && (raw.data || raw)) || {};
       const st = dev.state || {};
       const common = dev.common || {};
 
-      const isArmed = Boolean(st.arm);
-      const isRunning = Boolean(st.ign || st.run);
-      const cabin = common.ctemp !== undefined ? `${common.ctemp > 0 ? "+" : ""}${common.ctemp}°` : "--°";
-      const engineT = common.etemp !== undefined ? `${common.etemp > 0 ? "+" : ""}${common.etemp}°` : "--°";
-      const bat = common.battery !== undefined ? `${Number(common.battery).toFixed(1)} V` : "-- V";
+      if (dev.alias) {
+        document.getElementById("carName").textContent = String(dev.alias);
+      }
+
+      const isArmed = st.arm !== undefined ? Boolean(st.arm) : state.armed;
+      const isRunning = Boolean(st.ign || st.run || st.webasto || st.rstart);
+
+      const cabinTemp = common.ctemp !== undefined && common.ctemp !== null ? common.ctemp : dev.ctemp;
+      const engineTemp = common.etemp !== undefined && common.etemp !== null ? common.etemp : dev.etemp;
+      const batteryRaw = dev.battery !== undefined && dev.battery !== null ? dev.battery : common.battery;
+
+      const cabin = formatTemp(cabinTemp);
+      const engineT = formatTemp(engineTemp);
+      const bat = formatBattery(batteryRaw);
 
       state.armed = isArmed;
       state.ign = isRunning;
@@ -460,16 +480,7 @@
           headers: { "Content-Type": "text/plain;charset=utf-8" },
           body: JSON.stringify({ initData, action })
         });
-        const text = await resp.text();
-        let res = null;
-        try {
-          res = JSON.parse(text);
-        } catch (e) {
-          setBusy(false);
-          document.getElementById("connDot").classList.add("offline");
-          showToast("RAW TEXT: " + text.slice(0, 800));
-          return;
-        }
+        const res = await resp.json();
         setBusy(false);
 
         if (!res || !res.ok) {
@@ -489,10 +500,8 @@
       if (manual) showToast("Обновляем данные...");
       callBackend("status", (res) => {
         renderUI(res.data);
-        if (res.data && res.data._debugRaw) {
-          showToast("RAW: " + res.data._debugRaw);
-        } else {
-          showToast("RAW RESP: " + JSON.stringify(res).slice(0, 800));
+        if (manual) {
+          showToast("Данные обновлены");
         }
       });
     }
