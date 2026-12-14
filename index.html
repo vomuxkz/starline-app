@@ -1615,9 +1615,9 @@
           setTimeout(() => fetchStatus(false), 3500);
         });
       };
-      if (tg && tg.showConfirm) {
+      if (hasInitData && tg && tg.showConfirm) {
         tg.showConfirm(question, (ok) => { if (ok) run(); });
-      } else if (confirm(question)) {
+      } else {
         run();
       }
     }
