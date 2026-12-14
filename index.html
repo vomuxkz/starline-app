@@ -235,20 +235,22 @@
       position: fixed;
       top: 14px;
       left: 50%;
-      transform: translateX(-50%) translateY(-140px);
+      transform: translateX(-50%) translateY(-220px);
       background: #252934;
-      border: 1px solid rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.14);
       color: #fff;
-      padding: 10px 16px;
+      padding: 11px 15px;
       border-radius: 12px;
       font-size: 12px;
       line-height: 1.4;
       z-index: 99;
       transition: transform 0.25s ease;
       max-width: 94%;
+      max-height: 65vh;
+      overflow-y: auto;
       word-break: break-word;
-      text-align: center;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+      text-align: left;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.55);
     }
 
     .toast.show {
@@ -372,11 +374,13 @@
       busy: false
     };
 
+    let toastTimer = null;
     function showToast(msg) {
       const el = document.getElementById("toast");
       el.textContent = msg;
       el.classList.add("show");
-      setTimeout(() => el.classList.remove("show"), 5000);
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 9000);
     }
 
     function setBusy(isBusy) {
@@ -456,7 +460,16 @@
           headers: { "Content-Type": "text/plain;charset=utf-8" },
           body: JSON.stringify({ initData, action })
         });
-        const res = await resp.json();
+        const text = await resp.text();
+        let res = null;
+        try {
+          res = JSON.parse(text);
+        } catch (e) {
+          setBusy(false);
+          document.getElementById("connDot").classList.add("offline");
+          showToast("RAW TEXT: " + text.slice(0, 800));
+          return;
+        }
         setBusy(false);
 
         if (!res || !res.ok) {
@@ -476,7 +489,11 @@
       if (manual) showToast("Обновляем данные...");
       callBackend("status", (res) => {
         renderUI(res.data);
-        if (manual) showToast("Данные обновлены");
+        if (res.data && res.data._debugRaw) {
+          showToast("RAW: " + res.data._debugRaw);
+        } else {
+          showToast("RAW RESP: " + JSON.stringify(res).slice(0, 800));
+        }
       });
     }
 
