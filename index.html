@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>StarLine Control</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    :root {
+      --bg: #0f1014;
+      --card: #181a20;
+      --card-border: rgba(255, 255, 255, 0.07);
+      --text: #f3f4f6;
+      --muted: #8b92a5;
+      --btn-dark: #22252e;
+      --btn-dark-border: rgba(255, 255, 255, 0.1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at 50% 15%, #1d2029 0%, var(--bg) 65%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 16px 18px 24px;
+      overflow-x: hidden;
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--card-border);
+      padding: 6px 11px;
+      border-radius: 20px;
+      font-weight: 500;
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #4ade80;
+      box-shadow: 0 0 8px #4ade80;
+    }
+
+    .dot.offline {
+      background: #f87171;
+      box-shadow: 0 0 8px #f87171;
+    }
+
+    .lock-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--card-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text);
+    }
+
+    .car-stage {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin: 14px 0 8px;
+    }
+
+    .car-glow {
+      position: absolute;
+      width: 240px;
+      height: 90px;
+      bottom: 24px;
+      background: radial-gradient(ellipse at center, rgba(168, 50, 78, 0.35) 0%, rgba(0, 0, 0, 0) 70%);
+      filter: blur(16px);
+      transition: all 0.4s ease;
+      pointer-events: none;
+    }
+
+    .car-glow.running {
+      background: radial-gradient(ellipse at center, rgba(52, 211, 153, 0.4) 0%, rgba(0, 0, 0, 0) 72%);
+    }
+
+    .car-visual {
+      width: 100%;
+      max-width: 320px;
+      height: 170px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 2;
+    }
+
+    .status-block {
+      text-align: center;
+      margin-top: 6px;
+      z-index: 2;
+    }
+
+    .engine-state {
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: 0.2px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+    }
+
+    .updated-at {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 16px 0;
+    }
+
+    .metric-card {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 11px 10px;
+      text-align: center;
+    }
+
+    .metric-val {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .metric-lbl {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .controls {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .btn {
+      width: 100%;
+      height: 52px;
+      border-radius: 14px;
+      border: 1px solid var(--btn-dark-border);
+      font-size: 15px;
+      font-weight: 600;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      cursor: pointer;
+      transition: transform 0.12s ease, opacity 0.2s ease, background 0.2s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #7c283d 0%, #581c2b 100%);
+      border-color: rgba(255, 120, 150, 0.22);
+      box-shadow: 0 8px 20px rgba(110, 38, 57, 0.32);
+    }
+
+    .btn-primary.running {
+      background: linear-gradient(135deg, #1f5c45 0%, #164231 100%);
+      border-color: rgba(74, 222, 128, 0.25);
+      box-shadow: 0 8px 20px rgba(22, 66, 49, 0.35);
+    }
+
+    .btn-secondary {
+      background: var(--btn-dark);
+    }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 48px;
+      gap: 10px;
+    }
+
+    .btn-icon {
+      width: 48px;
+      height: 52px;
+      border-radius: 14px;
+      background: var(--btn-dark);
+      border: 1px solid var(--btn-dark-border);
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .btn-icon:active {
+      transform: scale(0.96);
+    }
+
+    .toast {
+      position: fixed;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-100px);
+      background: #252934;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-size: 13px;
+      z-index: 99;
+      transition: transform 0.25s ease;
+      max-width: 92%;
+      text-align: center;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div id="toast" class="toast"></div>
+
+  <div class="top-bar">
+    <div class="badge">
+      <span id="connDot" class="dot"></span>
+      <span id="carName">Jetour X70 Plus</span>
+    </div>
+
+    <div class="lock-icon" id="lockBadge" title="Статус охраны">
+      <svg id="lockSvg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+        <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+      </svg>
+    </div>
+
+    <div class="badge">
+      <span>АКБ</span>
+      <strong id="batteryTop">-- V</strong>
+    </div>
+  </div>
+
+  <div class="car-stage">
+    <div id="carGlow" class="car-glow"></div>
+    <div class="car-visual">
+      <svg viewBox="0 0 420 180" width="100%" height="100%" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="bodyGrad" x1="40" y1="40" x2="380" y2="140" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#3c4252"/>
+            <stop offset="45%" stop-color="#232732"/>
+            <stop offset="100%" stop-color="#14171f"/>
+          </linearGradient>
+          <linearGradient id="glassGrad" x1="120" y1="45" x2="290" y2="90" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#60a5fa" stop-opacity="0.35"/>
+            <stop offset="100%" stop-color="#0f172a" stop-opacity="0.9"/>
+          </linearGradient>
+        </defs>
+        <ellipse cx="210" cy="154" rx="175" ry="12" fill="rgba(0,0,0,0.65)"/>
+        <path d="M45 122 C42 104, 52 92, 76 86 L124 52 C144 40, 178 38, 238 40 C278 42, 312 56, 344 82 C368 88, 382 98, 382 116 L380 130 C380 136, 374 140, 366 140 L344 140 C344 118, 326 102, 304 102 C282 102, 264 118, 264 140 L156 140 C156 118, 138 102, 116 102 C94 102, 76 118, 76 140 L56 140 C48 140, 45 133, 45 122 Z" fill="url(#bodyGrad)" stroke="rgba(255,255,255,0.18)" stroke-width="1.5"/>
+        <path d="M132 56 L176 47 L236 48 C268 50, 294 61, 316 80 L114 80 Z" fill="url(#glassGrad)"/>
+        <path id="headlight" d="M352 94 L376 98 L370 105 L348 101 Z" fill="#e2e8f0"/>
+        <path d="M48 92 L68 90 L66 99 L47 100 Z" fill="#ef4444"/>
+        <circle cx="116" cy="140" r="28" fill="#0d0f14" stroke="#333948" stroke-width="4"/>
+        <circle cx="116" cy="140" r="14" fill="#1e222d" stroke="#64748b" stroke-width="2"/>
+        <circle cx="304" cy="140" r="28" fill="#0d0f14" stroke="#333948" stroke-width="4"/>
+        <circle cx="304" cy="140" r="14" fill="#1e222d" stroke="#64748b" stroke-width="2"/>
+      </svg>
+    </div>
+
+    <div class="status-block">
+      <div class="engine-state">
+        <span id="engineText">Загрузка статуса...</span>
+      </div>
+      <div class="updated-at" id="updatedText">Опрос StarLine...</div>
+    </div>
+  </div>
+
+  <div class="metrics">
+    <div class="metric-card">
+      <div class="metric-val" id="tempCabin">--°</div>
+      <div class="metric-lbl">Салон</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-val" id="tempEngine">--°</div>
+      <div class="metric-lbl">Двигатель</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-val" id="batteryVal">-- V</div>
+      <div class="metric-lbl">Аккумулятор</div>
+    </div>
+  </div>
+
+  <div class="controls">
+    <button id="btnEngine" class="btn btn-primary" onclick="confirmAndSend('engine')">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+        <path d="M18.36 6.64a9 9 0 1 1-12.73 0"></path>
+        <line x1="12" y1="2" x2="12" y2="12"></line>
+      </svg>
+      <span id="btnEngineLabel">Запустить</span>
+    </button>
+
+    <div class="row-2">
+      <button id="btnArm" class="btn btn-secondary" onclick="confirmAndSend('security')">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+          <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+        </svg>
+        <span id="btnArmLabel">Снять с охраны</span>
+      </button>
+
+      <button class="btn-icon" onclick="fetchStatus(true)" title="Обновить данные">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="23 4 23 10 17 10"></polyline>
+          <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <script>
+    const BACKEND_URL = "https://script.google.com/macros/s/AKfycbwBGWhA7FL4qNTNl8borEfUHfmnv0O-bsR_Ld3vgEUqtyx7tMZ338HOUa0uiQwtx9xeaw/exec";
+
+    const tg = window.Telegram && window.Telegram.WebApp;
+    if (tg) {
+      tg.ready();
+      tg.expand();
+      if (tg.setHeaderColor) tg.setHeaderColor("#0f1014");
+      if (tg.setBackgroundColor) tg.setBackgroundColor("#0f1014");
+    }
+
+    let state = {
+      armed: true,
+      ign: false,
+      busy: false
+    };
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      setTimeout(() => el.classList.remove("show"), 3600);
+    }
+
+    function setBusy(isBusy) {
+      state.busy = isBusy;
+      document.getElementById("btnEngine").disabled = isBusy;
+      document.getElementById("btnArm").disabled = isBusy;
+    }
+
+    function renderUI(raw) {
+      const dev = (raw && (raw.data || raw)) || {};
+      const st = dev.state || {};
+      const common = dev.common || {};
+
+      const isArmed = Boolean(st.arm);
+      const isRunning = Boolean(st.ign || st.run);
+      const cabin = common.ctemp !== undefined ? `${common.ctemp > 0 ? "+" : ""}${common.ctemp}°` : "--°";
+      const engineT = common.etemp !== undefined ? `${common.etemp > 0 ? "+" : ""}${common.etemp}°` : "--°";
+      const bat = common.battery !== undefined ? `${Number(common.battery).toFixed(1)} V` : "-- V";
+
+      state.armed = isArmed;
+      state.ign = isRunning;
+
+      document.getElementById("tempCabin").textContent = cabin;
+      document.getElementById("tempEngine").textContent = engineT;
+      document.getElementById("batteryVal").textContent = bat;
+      document.getElementById("batteryTop").textContent = bat;
+
+      const engineText = document.getElementById("engineText");
+      const btnEngine = document.getElementById("btnEngine");
+      const btnEngineLabel = document.getElementById("btnEngineLabel");
+      const carGlow = document.getElementById("carGlow");
+      const headlight = document.getElementById("headlight");
+
+      if (isRunning) {
+        engineText.textContent = "Двигатель запущен";
+        btnEngine.classList.add("running");
+        btnEngineLabel.textContent = "Остановить двигатель";
+        carGlow.classList.add("running");
+        headlight.setAttribute("fill", "#6ee7b7");
+      } else {
+        engineText.textContent = "Двигатель остановлен";
+        btnEngine.classList.remove("running");
+        btnEngineLabel.textContent = "Запустить";
+        carGlow.classList.remove("running");
+        headlight.setAttribute("fill", "#e2e8f0");
+      }
+
+      const btnArmLabel = document.getElementById("btnArmLabel");
+      const lockSvg = document.getElementById("lockSvg");
+      if (isArmed) {
+        btnArmLabel.textContent = "Снять с охраны";
+        lockSvg.innerHTML = '<rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path>';
+      } else {
+        btnArmLabel.textContent = "Поставить на охрану";
+        lockSvg.innerHTML = '<rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 9.9-1"></path>';
+      }
+
+      const now = new Date();
+      const hh = String(now.getHours()).padStart(2, "0");
+      const mm = String(now.getMinutes()).padStart(2, "0");
+      document.getElementById("updatedText").textContent = `Обновлено в ${hh}:${mm}`;
+      document.getElementById("connDot").classList.remove("offline");
+    }
+
+    async function callBackend(action, onSuccess) {
+      const initData = (tg && tg.initData) || "";
+      if (!initData) {
+        document.getElementById("connDot").classList.add("offline");
+        showToast("Откройте мини-приложение через кнопку бота в Telegram");
+        return;
+      }
+
+      setBusy(true);
+      try {
+        // text/plain avoids CORS preflight issues with Google Apps Script
+        const resp = await fetch(BACKEND_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ initData, action })
+        });
+        const res = await resp.json();
+        setBusy(false);
+
+        if (!res || !res.ok) {
+          document.getElementById("connDot").classList.add("offline");
+          showToast((res && res.error) || "Ошибка выполнения команды");
+          return;
+        }
+        onSuccess(res);
+      } catch (err) {
+        setBusy(false);
+        document.getElementById("connDot").classList.add("offline");
+        showToast("Ошибка сети: " + (err && err.message ? err.message : err));
+      }
+    }
+
+    function fetchStatus(manual = false) {
+      if (manual) showToast("Обновляем данные...");
+      callBackend("status", (res) => {
+        renderUI(res.data);
+        if (manual) showToast("Данные обновлены");
+      });
+    }
+
+    function confirmAndSend(type) {
+      if (state.busy) return;
+
+      let cmd = "";
+      let question = "";
+
+      if (type === "engine") {
+        cmd = state.ign ? "ign_stop" : "ign_start";
+        question = state.ign ? "Остановить двигатель?" : "Запустить двигатель автомобиля?";
+      } else if (type === "security") {
+        cmd = state.armed ? "disarm" : "arm";
+        question = state.armed ? "Снять автомобиль с охраны?" : "Поставить автомобиль на охрану?";
+      }
+
+      const execute = () => {
+        if (tg && tg.HapticFeedback) {
+          tg.HapticFeedback.impactOccurred("medium");
+        }
+        showToast("Отправка команды...");
+        callBackend(cmd, () => {
+          showToast("Команда отправлена");
+          setTimeout(() => fetchStatus(false), 3500);
+        });
+      };
+
+      if (tg && tg.showConfirm) {
+        tg.showConfirm(question, (confirmed) => {
+          if (confirmed) execute();
+        });
+      } else if (confirm(question)) {
+        execute();
+      }
+    }
+
+    fetchStatus(false);
+  </script>
+</body>
+</html>
