@@ -3,22 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#07090e" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="Jetour 820ARJ01" />
-  <title>Jetour X70 Plus · StarLine</title>
+  <meta name="theme-color" content="#090b10" />
+  <title>Jetour X70 Plus</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
     :root {
-      --bg: #07090e;
-      --surface: rgba(18, 22, 32, 0.78);
-      --border: rgba(255, 255, 255, 0.08);
-      --border-strong: rgba(255, 255, 255, 0.15);
+      --bg: #090b10;
+      --panel: rgba(20, 24, 34, 0.86);
+      --panel-2: rgba(28, 33, 46, 0.92);
+      --line: rgba(255, 255, 255, 0.09);
       --text: #f8fafc;
-      --muted: #8a94a8;
-      --emerald: #10b981;
-      --emerald-soft: rgba(16, 185, 129, 0.14);
+      --muted: #94a3b8;
+      --red-1: #e11d48;
+      --red-2: #881337;
+      --green: #22c55e;
     }
 
     * {
@@ -30,337 +28,281 @@
     }
 
     body {
-      min-height: 100vh;
-      background:
-        radial-gradient(ellipse 80% 45% at 50% 0%, rgba(56, 189, 248, 0.09), transparent 70%),
-        radial-gradient(ellipse 70% 40% at 50% 42%, rgba(225, 29, 72, 0.11), transparent 75%),
-        var(--bg);
+      background: var(--bg);
       color: var(--text);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      padding: 16px 18px 24px;
+      min-height: 100vh;
+      padding-bottom: 78px;
       overflow-x: hidden;
     }
 
-    body.is-running {
+    .hero {
+      position: relative;
+      width: 100%;
+      padding: 16px 18px 18px;
       background:
-        radial-gradient(ellipse 80% 45% at 50% 0%, rgba(16, 185, 129, 0.14), transparent 70%),
-        radial-gradient(ellipse 75% 45% at 50% 44%, rgba(16, 185, 129, 0.16), transparent 75%),
-        var(--bg);
+        linear-gradient(180deg, rgba(9, 11, 16, 0.72) 0%, rgba(9, 11, 16, 0.25) 45%, rgba(9, 11, 16, 0.96) 100%),
+        url("./jetour.jpg") center 58% / cover no-repeat,
+        radial-gradient(circle at 50% 35%, #273043 0%, #090b10 75%);
     }
 
-    .top-bar {
+    .header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      position: relative;
+      z-index: 2;
+    }
+
+    .car-title {
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.3px;
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      z-index: 4;
+      gap: 6px;
     }
 
-    .pill {
+    .conn-row {
+      margin-top: 4px;
       display: inline-flex;
       align-items: center;
       gap: 7px;
-      padding: 7px 12px;
-      border-radius: 999px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      font-size: 12.5px;
-      font-weight: 500;
-      color: var(--text);
+      font-size: 13px;
+      color: #cbd5e1;
     }
 
     .dot {
       width: 8px;
       height: 8px;
       border-radius: 50%;
-      background: var(--emerald);
-      box-shadow: 0 0 10px var(--emerald);
-      animation: pulse 2.2s infinite ease-in-out;
+      background: var(--green);
+      box-shadow: 0 0 10px var(--green);
     }
 
-    .dot.offline {
-      background: #f87171;
-      box-shadow: 0 0 10px #f87171;
-      animation: none;
+    .dot.off {
+      background: #ef4444;
+      box-shadow: 0 0 10px #ef4444;
     }
 
-    @keyframes pulse {
-      0%, 100% { transform: scale(1); opacity: 1; }
-      50% { transform: scale(1.25); opacity: 0.65; }
-    }
-
-    .guard-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 7px 12px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 600;
-      border: 1px solid rgba(16, 185, 129, 0.3);
-      background: var(--emerald-soft);
-      color: #6ee7b7;
-      transition: all 0.25s ease;
-    }
-
-    .guard-pill.unlocked {
-      border-color: rgba(245, 158, 11, 0.35);
-      background: rgba(245, 158, 11, 0.14);
-      color: #fcd34d;
-    }
-
-    .stage {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      margin: 8px 0 6px;
-    }
-
-    .floor-glow {
-      position: absolute;
-      bottom: 54px;
-      width: 280px;
-      height: 54px;
+    .icon-circle {
+      width: 38px;
+      height: 38px;
       border-radius: 50%;
-      background: radial-gradient(ellipse at center, rgba(225, 29, 72, 0.42) 0%, transparent 72%);
-      filter: blur(16px);
-      transition: all 0.45s ease;
-      pointer-events: none;
-    }
-
-    body.is-running .floor-glow {
-      background: radial-gradient(ellipse at center, rgba(16, 185, 129, 0.5) 0%, transparent 72%);
-    }
-
-    .car-box {
-      width: 100%;
-      max-width: 360px;
-      height: 178px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-      z-index: 2;
-      filter: drop-shadow(0 18px 26px rgba(0, 0, 0, 0.7));
-    }
-
-    .beam {
-      opacity: 0;
-      transition: opacity 0.4s ease;
-    }
-
-    body.is-running .beam {
-      opacity: 0.85;
-    }
-
-    .plate-wrap {
-      margin-top: 2px;
-      z-index: 3;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .kz-plate {
-      display: inline-flex;
-      align-items: stretch;
-      height: 26px;
-      border-radius: 6px;
-      overflow: hidden;
-      background: #f8fafc;
-      color: #0b0d12;
-      border: 1px solid rgba(255, 255, 255, 0.45);
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
-      font-weight: 800;
-      letter-spacing: 0.8px;
-      font-size: 12.5px;
-    }
-
-    .kz-plate .num {
-      display: flex;
-      align-items: center;
-      padding: 0 9px;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .kz-plate .flag {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      width: 24px;
-      background: #0093d0;
-      color: #ffdf00;
-      font-size: 8.5px;
-      font-weight: 900;
-      line-height: 1.05;
-    }
-
-    .key-btn {
-      height: 26px;
-      padding: 0 9px;
-      border-radius: 6px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--muted);
-      font-size: 11px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .status-center {
-      text-align: center;
-      margin-top: 8px;
-      z-index: 2;
-    }
-
-    .status-title {
-      font-size: 17px;
-      font-weight: 700;
-      letter-spacing: -0.2px;
-    }
-
-    body.is-running .status-title {
-      color: #6ee7b7;
-    }
-
-    .status-sub {
-      font-size: 12px;
-      color: var(--muted);
-      margin-top: 3px;
-    }
-
-    .cards {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin: 12px 0 14px;
-    }
-
-    .card {
-      background: linear-gradient(180deg, rgba(26, 31, 45, 0.86) 0%, rgba(15, 18, 27, 0.88) 100%);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 12px 8px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 6px;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 10px 22px rgba(0, 0, 0, 0.32);
-    }
-
-    .c-ico {
-      width: 28px;
-      height: 28px;
-      border-radius: 9px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .c-ico.cabin { background: rgba(56, 189, 248, 0.13); color: #38bdf8; }
-    .c-ico.eng { background: rgba(251, 146, 60, 0.13); color: #fb923c; }
-    .c-ico.bat { background: rgba(52, 211, 153, 0.13); color: #34d399; }
-    .c-ico.bat.low { background: rgba(248, 113, 113, 0.16); color: #f87171; }
-
-    .c-val {
-      font-size: 17px;
-      font-weight: 700;
-      font-variant-numeric: tabular-nums;
-      line-height: 1.1;
-    }
-
-    .c-lbl {
-      font-size: 11px;
-      color: var(--muted);
-      font-weight: 500;
-    }
-
-    .actions {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .btn {
-      width: 100%;
-      height: 54px;
-      border-radius: 16px;
-      border: 1px solid var(--border-strong);
-      font-size: 15px;
-      font-weight: 600;
-      color: #fff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 9px;
-      cursor: pointer;
-      transition: transform 0.12s ease, opacity 0.2s ease, background 0.25s ease, box-shadow 0.25s ease;
-    }
-
-    .btn:active:not(:disabled) {
-      transform: scale(0.98);
-    }
-
-    .btn:disabled {
-      opacity: 0.55;
-      cursor: not-allowed;
-    }
-
-    .btn-engine {
-      background: linear-gradient(135deg, #be123c 0%, #7f102c 100%);
-      border-color: rgba(253, 164, 175, 0.28);
-      box-shadow: 0 10px 26px rgba(190, 18, 60, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.18);
-    }
-
-    body.is-running .btn-engine {
-      background: linear-gradient(135deg, #059669 0%, #065f46 100%);
-      border-color: rgba(110, 231, 183, 0.32);
-      box-shadow: 0 10px 26px rgba(5, 150, 105, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.18);
-    }
-
-    .bottom-row {
-      display: grid;
-      grid-template-columns: 1fr 54px;
-      gap: 10px;
-    }
-
-    .btn-guard {
-      background: linear-gradient(180deg, #242a3a 0%, #171b26 100%);
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.08);
-    }
-
-    .btn-refresh {
-      width: 54px;
-      height: 54px;
-      border-radius: 16px;
-      border: 1px solid var(--border-strong);
-      background: linear-gradient(180deg, #242a3a 0%, #171b26 100%);
+      background: rgba(15, 18, 26, 0.65);
+      border: 1px solid var(--line);
       color: var(--text);
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.08);
-      transition: transform 0.12s ease;
+      backdrop-filter: blur(10px);
     }
 
-    .btn-refresh:active {
+    .car-spacer {
+      height: 155px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    .plate-tag {
+      background: #f8fafc;
+      color: #090b10;
+      font-weight: 800;
+      font-size: 12px;
+      letter-spacing: 0.7px;
+      padding: 3px 9px;
+      border-radius: 5px;
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.6);
+      margin-bottom: 4px;
+    }
+
+    .summary-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .sum-item {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 6px 4px;
+    }
+
+    .sum-ico {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #cbd5e1;
+      flex-shrink: 0;
+    }
+
+    .sum-main {
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.15;
+    }
+
+    .sum-sub {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .content {
+      padding: 4px 16px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .tiles {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 9px;
+    }
+
+    .tile {
+      height: 86px;
+      border-radius: 16px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      padding: 6px;
+      text-align: center;
+      transition: transform 0.12s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .tile:active:not(:disabled) {
       transform: scale(0.96);
     }
 
-    .spin {
-      animation: spin 0.85s linear infinite;
+    .tile:disabled {
+      opacity: 0.5;
     }
 
-    @keyframes spin {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
+    .tile.active-red {
+      background: linear-gradient(145deg, var(--red-1) 0%, var(--red-2) 100%);
+      border-color: rgba(251, 113, 133, 0.45);
+      box-shadow: 0 10px 24px rgba(225, 29, 72, 0.35);
+      font-weight: 600;
+    }
+
+    .tile.active-green {
+      background: linear-gradient(145deg, #10b981 0%, #065f46 100%);
+      border-color: rgba(110, 231, 183, 0.45);
+      box-shadow: 0 10px 24px rgba(16, 185, 129, 0.32);
+      font-weight: 600;
+    }
+
+    .info-card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 13px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+    }
+
+    .info-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .info-ico {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.06);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #e2e8f0;
+      flex-shrink: 0;
+    }
+
+    .info-title {
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .info-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .detail-box {
+      display: none;
+      background: var(--panel-2);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 12.5px;
+      color: #cbd5e1;
+      line-height: 1.5;
+    }
+
+    .detail-box.open {
+      display: block;
+    }
+
+    .bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 68px;
+      background: rgba(13, 16, 23, 0.94);
+      backdrop-filter: blur(16px);
+      border-top: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      z-index: 20;
+    }
+
+    .nav-btn {
+      background: none;
+      border: none;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      font-size: 11px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .nav-btn.active {
+      color: #fb7185;
+      font-weight: 600;
     }
 
     .toast {
@@ -368,19 +310,17 @@
       top: 14px;
       left: 50%;
       transform: translateX(-50%) translateY(-140px);
-      background: rgba(24, 29, 42, 0.96);
-      border: 1px solid var(--border-strong);
-      backdrop-filter: blur(14px);
+      background: #1e2433;
+      border: 1px solid var(--line);
       color: #fff;
       padding: 10px 16px;
-      border-radius: 14px;
+      border-radius: 12px;
       font-size: 13px;
-      font-weight: 500;
-      z-index: 99;
-      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 100;
+      transition: transform 0.25s ease;
       max-width: 90%;
       text-align: center;
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
     }
 
     .toast.show {
@@ -391,188 +331,197 @@
 <body>
   <div id="toast" class="toast"></div>
 
-  <div class="top-bar">
-    <div class="pill">
-      <span id="connDot" class="dot"></span>
-      <span id="carName">Jetour X70 Plus</span>
-    </div>
-
-    <div id="guardPill" class="guard-pill">
-      <svg id="guardSvg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
-        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
-        <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
-      </svg>
-      <span id="guardText">Охрана</span>
-    </div>
-
-    <div class="pill">
-      <span style="color: var(--muted);">АКБ</span>
-      <strong id="batteryTop">-- V</strong>
-    </div>
-  </div>
-
-  <div class="stage">
-    <div class="floor-glow"></div>
-    <div class="car-box">
-      <svg viewBox="0 0 460 195" width="100%" height="100%" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <linearGradient id="paintMetal" x1="45" y1="42" x2="410" y2="148" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stop-color="#5a657d"/>
-            <stop offset="35%" stop-color="#2c3344"/>
-            <stop offset="78%" stop-color="#181c27"/>
-            <stop offset="100%" stop-color="#0f1219"/>
-          </linearGradient>
-          <linearGradient id="paintHighlight" x1="80" y1="84" x2="390" y2="84" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stop-color="#ffffff" stop-opacity="0.06"/>
-            <stop offset="50%" stop-color="#ffffff" stop-opacity="0.26"/>
-            <stop offset="100%" stop-color="#ffffff" stop-opacity="0.06"/>
-          </linearGradient>
-          <linearGradient id="cabinGlass" x1="130" y1="44" x2="335" y2="88" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stop-color="#93c5fd" stop-opacity="0.32"/>
-            <stop offset="55%" stop-color="#1e293b" stop-opacity="0.78"/>
-            <stop offset="100%" stop-color="#070a10" stop-opacity="0.96"/>
-          </linearGradient>
-          <linearGradient id="beamCone" x1="396" y1="104" x2="456" y2="122" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stop-color="#6ee7b7" stop-opacity="0.55"/>
-            <stop offset="100%" stop-color="#6ee7b7" stop-opacity="0"/>
-          </linearGradient>
-          <radialGradient id="alloyDisc" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stop-color="#475569"/>
-            <stop offset="55%" stop-color="#1e293b"/>
-            <stop offset="100%" stop-color="#0b0e14"/>
-          </radialGradient>
-        </defs>
-
-        <polygon class="beam" points="396,98 456,82 456,134 394,112" fill="url(#beamCone)"/>
-        <ellipse cx="230" cy="168" rx="194" ry="13" fill="rgba(0,0,0,0.78)"/>
-        <path d="M138 39 C175 35, 225 35, 265 39" stroke="rgba(226,232,240,0.35)" stroke-width="3.2" stroke-linecap="round"/>
-
-        <path d="M40 126 C38 105, 48 92, 74 86 L124 48 C146 35, 184 34, 256 37 C298 39, 332 54, 368 84 C396 89, 412 99, 412 120 L410 137 C410 144, 404 148, 393 148 L368 148 C368 122, 347 103, 321 103 C295 103, 274 122, 274 148 L154 148 C154 122, 133 103, 107 103 C81 103, 60 122, 60 148 L48 148 C42 148, 40 141, 40 126 Z" fill="url(#paintMetal)" stroke="rgba(255,255,255,0.24)" stroke-width="1.5"/>
-
-        <path d="M62 142 L152 142 M276 142 L366 142 M154 134 L274 134" stroke="rgba(15,23,42,0.9)" stroke-width="6" stroke-linecap="round"/>
-        <path d="M74 87 L384 87" stroke="url(#paintHighlight)" stroke-width="1.4"/>
-
-        <path d="M128 50 L180 42 L252 43 C288 45, 318 58, 348 83 L112 83 Z" fill="url(#cabinGlass)" stroke="rgba(255,255,255,0.18)" stroke-width="1.2"/>
-        <line x1="216" y1="43" x2="216" y2="83" stroke="rgba(10,14,23,0.9)" stroke-width="4.5"/>
-        <line x1="282" y1="45" x2="294" y2="83" stroke="rgba(10,14,23,0.85)" stroke-width="3.5"/>
-
-        <rect x="166" y="96" width="20" height="4" rx="2" fill="rgba(248,250,252,0.35)"/>
-        <rect x="236" y="96" width="20" height="4" rx="2" fill="rgba(248,250,252,0.35)"/>
-
-        <path d="M43 94 L68 92 L66 104 L42 105 Z" fill="#ef4444"/>
-        <path d="M44 95 L67 93 L66 97 L43 98 Z" fill="#fecaca" opacity="0.65"/>
-        <path id="headlightPath" d="M374 96 L405 101 L398 111 L370 105 Z" fill="#e2e8f0"/>
-
-        <g>
-          <circle cx="107" cy="148" r="31" fill="#090b10" stroke="#283042" stroke-width="4.5"/>
-          <circle cx="107" cy="148" r="20" fill="url(#alloyDisc)" stroke="#94a3b8" stroke-width="1.4"/>
-          <circle cx="107" cy="148" r="7.5" fill="#1e293b" stroke="#cbd5e1" stroke-width="1.2"/>
-          <path d="M107 130 L107 166 M91 139 L123 157 M123 139 L91 157" stroke="#64748b" stroke-width="1.5" stroke-linecap="round"/>
-        </g>
-
-        <g>
-          <circle cx="321" cy="148" r="31" fill="#090b10" stroke="#283042" stroke-width="4.5"/>
-          <circle cx="321" cy="148" r="20" fill="url(#alloyDisc)" stroke="#94a3b8" stroke-width="1.4"/>
-          <circle cx="321" cy="148" r="7.5" fill="#1e293b" stroke="#cbd5e1" stroke-width="1.2"/>
-          <path d="M321 130 L321 166 M305 139 L337 157 M337 139 L305 157" stroke="#64748b" stroke-width="1.5" stroke-linecap="round"/>
-        </g>
-      </svg>
-    </div>
-
-    <div class="plate-wrap">
-      <div class="kz-plate" aria-label="Госномер 820ARJ01">
-        <span class="num">820ARJ01</span>
-        <span class="flag">
-          <span>KZ</span>
-          <span style="font-size: 7px; letter-spacing: 0;">01</span>
-        </span>
+  <section class="hero">
+    <div class="header-row">
+      <div>
+        <div class="car-title">
+          <span id="carAlias">Jetour X70 Plus</span>
+          <span style="font-size: 14px; color: var(--muted);">⌄</span>
+        </div>
+        <div class="conn-row">
+          <span id="connDot" class="dot"></span>
+          <span id="connText">Подключен</span>
+          <span id="updTime" style="color: var(--muted); font-size: 11.5px;"></span>
+        </div>
       </div>
-      <button id="btnKey" class="key-btn" onclick="changeAppKey()" title="Ключ доступа вне Telegram" style="display: none;">Ключ</button>
-    </div>
 
-    <div class="status-center">
-      <div id="engineTitle" class="status-title">Двигатель остановлен</div>
-      <div id="updatedSub" class="status-sub">Ожидание данных...</div>
-    </div>
-  </div>
-
-  <div class="cards">
-    <div class="card">
-      <div class="c-ico cabin">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
-          <path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"></path>
-        </svg>
-      </div>
-      <div id="tempCabin" class="c-val">--°</div>
-      <div class="c-lbl">Салон</div>
-    </div>
-
-    <div class="card">
-      <div class="c-ico eng">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
-          <circle cx="12" cy="12" r="3"></circle>
-          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
-        </svg>
-      </div>
-      <div id="tempEngine" class="c-val">--°</div>
-      <div class="c-lbl">Двигатель</div>
-    </div>
-
-    <div class="card">
-      <div id="batIcon" class="c-ico bat">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
-          <rect x="1" y="6" width="18" height="12" rx="2" ry="2"></rect>
-          <line x1="23" y1="13" x2="23" y2="11"></line>
-        </svg>
-      </div>
-      <div id="batteryVal" class="c-val">-- V</div>
-      <div class="c-lbl">Аккумулятор</div>
-    </div>
-  </div>
-
-  <div class="actions">
-    <button id="btnEngine" class="btn btn-engine" onclick="confirmAndSend('engine')">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-        <path d="M18.36 6.64a9 9 0 1 1-12.73 0"></path>
-        <line x1="12" y1="2" x2="12" y2="12"></line>
-      </svg>
-      <span id="btnEngineLabel">Запустить</span>
-    </button>
-
-    <div class="bottom-row">
-      <button id="btnGuard" class="btn btn-guard" onclick="confirmAndSend('security')">
-        <svg id="btnGuardIcon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
-          <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
-          <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
-        </svg>
-        <span id="btnGuardLabel">Снять с охраны</span>
-      </button>
-
-      <button id="btnRefresh" class="btn-refresh" onclick="fetchStatus(true)" title="Обновить">
-        <svg id="refreshSvg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+      <button class="icon-circle" onclick="fetchStatus(true)" title="Обновить данные">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
           <polyline points="23 4 23 10 17 10"></polyline>
           <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
         </svg>
       </button>
     </div>
-  </div>
+
+    <div class="car-spacer">
+      <div class="plate-tag">820ARJ01 · KZ</div>
+    </div>
+
+    <div class="summary-strip">
+      <div class="sum-item">
+        <div class="sum-ico">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="1" y="6" width="18" height="12" rx="2"></rect>
+            <line x1="23" y1="13" x2="23" y2="11"></line>
+          </svg>
+        </div>
+        <div>
+          <div id="batMain" class="sum-main">-- V</div>
+          <div class="sum-sub">АКБ</div>
+        </div>
+      </div>
+
+      <div class="sum-item">
+        <div class="sum-ico">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="11" width="18" height="11" rx="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+          </svg>
+        </div>
+        <div>
+          <div id="guardMain" class="sum-main">Охрана</div>
+          <div id="ignMain" class="sum-sub">Двигатель выкл</div>
+        </div>
+      </div>
+
+      <div class="sum-item">
+        <div class="sum-ico">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"></path>
+          </svg>
+        </div>
+        <div>
+          <div id="cabinMain" class="sum-main">--°C</div>
+          <div id="engTempSub" class="sum-sub">ДВС --°C</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="content">
+    <div class="tiles">
+      <button id="tileClose" class="tile active-red" onclick="sendCmd('arm', 'Поставить на охрану?')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="11" width="18" height="11" rx="2"></rect>
+          <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+        </svg>
+        <span>Закрыть</span>
+      </button>
+
+      <button id="tileOpen" class="tile" onclick="sendCmd('disarm', 'Снять с охраны?')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="11" width="18" height="11" rx="2"></rect>
+          <path d="M7 11V7a5 5 0 0 1 9.9-1"></path>
+        </svg>
+        <span>Открыть</span>
+      </button>
+
+      <button id="tileEngine" class="tile" onclick="toggleEngine()">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M18.36 6.64a9 9 0 1 1-12.73 0"></path>
+          <line x1="12" y1="2" x2="12" y2="12"></line>
+        </svg>
+        <span id="tileEngineLbl">Запустить двигатель</span>
+      </button>
+
+      <button class="tile" onclick="toggleBox('climateBox')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M9.59 4.59A2 2 0 1 1 11 8H2m10.59 11.41A2 2 0 1 0 14 16H2m15.73-8.27A2.5 2.5 0 1 1 19.5 12H2"></path>
+        </svg>
+        <span>Климат</span>
+      </button>
+    </div>
+
+    <div id="climateBox" class="detail-box">
+      Салон: <strong id="boxCabin">--°C</strong> · Двигатель: <strong id="boxEngine">--°C</strong>
+    </div>
+
+    <div class="info-card" onclick="toggleBox('geoBox')">
+      <div class="info-left">
+        <div class="info-ico">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+            <circle cx="12" cy="10" r="3"></circle>
+          </svg>
+        </div>
+        <div>
+          <div class="info-title">Локация автомобиля</div>
+          <div id="geoSub" class="info-sub">Нажмите, чтобы посмотреть координаты</div>
+        </div>
+      </div>
+      <span style="color: var(--muted);">›</span>
+    </div>
+
+    <div id="geoBox" class="detail-box">
+      <span id="geoCoords">Координаты не получены</span>
+    </div>
+
+    <div class="info-card" onclick="toggleBox('statusBox')">
+      <div class="info-left">
+        <div class="info-ico">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M5 17h14v-5l-2-5H7L5 12v5z"></path>
+            <circle cx="7.5" cy="17" r="1.5"></circle>
+            <circle cx="16.5" cy="17" r="1.5"></circle>
+          </svg>
+        </div>
+        <div>
+          <div class="info-title">Статус автомобиля</div>
+          <div id="statusSub" class="info-sub">Заряд АКБ, температуры, состояние охраны</div>
+        </div>
+      </div>
+      <span style="color: var(--muted);">›</span>
+    </div>
+
+    <div id="statusBox" class="detail-box">
+      <span id="statusDetails">Ожидание телеметрии...</span>
+    </div>
+  </main>
+
+  <nav class="bottom-nav">
+    <button class="nav-btn active" onclick="setTab(this, 'home')">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+      </svg>
+      <span>Главная</span>
+    </button>
+    <button class="nav-btn" onclick="setTab(this, 'control')">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <line x1="4" y1="21" x2="4" y2="14"></line>
+        <line x1="4" y1="10" x2="4" y2="3"></line>
+        <line x1="12" y1="21" x2="12" y2="12"></line>
+        <line x1="12" y1="8" x2="12" y2="3"></line>
+        <line x1="20" y1="21" x2="20" y2="16"></line>
+        <line x1="20" y1="12" x2="20" y2="3"></line>
+      </svg>
+      <span>Управление</span>
+    </button>
+    <button class="nav-btn" onclick="setTab(this, 'stats')">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <line x1="18" y1="20" x2="18" y2="10"></line>
+        <line x1="12" y1="20" x2="12" y2="4"></line>
+        <line x1="6" y1="20" x2="6" y2="14"></line>
+      </svg>
+      <span>Статистика</span>
+    </button>
+    <button class="nav-btn" onclick="setTab(this, 'settings')">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="12" cy="12" r="3"></circle>
+        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+      </svg>
+      <span>Настройки</span>
+    </button>
+  </nav>
 
   <script>
     const BACKEND_URL = "https://script.google.com/macros/s/AKfycbwBGWhA7FL4qNTNl8borEfUHfmnv0O-bsR_Ld3vgEUqtyx7tMZ338HOUa0uiQwtx9xeaw/exec";
     const STORAGE_KEY = "starline_app_access_key";
 
     const tg = window.Telegram && window.Telegram.WebApp;
-    const hasTelegramInitData = Boolean(tg && tg.initData && String(tg.initData).trim().length > 0);
-
+    const hasInitData = Boolean(tg && tg.initData && String(tg.initData).trim().length > 0);
     if (tg) {
       tg.ready();
       tg.expand();
-      if (tg.setHeaderColor) tg.setHeaderColor("#07090e");
-      if (tg.setBackgroundColor) tg.setBackgroundColor("#07090e");
-    }
-
-    if (!hasTelegramInitData) {
-      document.getElementById("btnKey").style.display = "inline-flex";
     }
 
     let state = { armed: true, ign: false, busy: false };
@@ -586,163 +535,127 @@
       toastTimer = setTimeout(() => el.classList.remove("show"), 3200);
     }
 
-    function getSavedKey() {
-      try {
-        return String(localStorage.getItem(STORAGE_KEY) || "").trim();
-      } catch (e) {
-        return "";
-      }
+    function toggleBox(id) {
+      document.getElementById(id).classList.toggle("open");
     }
 
-    function saveKey(val) {
-      try {
-        if (val) {
-          localStorage.setItem(STORAGE_KEY, val);
-        } else {
-          localStorage.removeItem(STORAGE_KEY);
+    function setTab(btn, tab) {
+      document.querySelectorAll(".nav-btn").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      if (tab === "settings" && !hasInitData) {
+        const cur = localStorage.getItem(STORAGE_KEY) || "";
+        const next = window.prompt("Ключ доступа (APP_ACCESS_KEY):", cur);
+        if (next !== null) {
+          localStorage.setItem(STORAGE_KEY, next.trim());
+          fetchStatus(true);
         }
-      } catch (e) {}
-    }
-
-    function promptForKey(forcePrompt = false) {
-      const current = getSavedKey();
-      if (current && !forcePrompt) return current;
-      const entered = window.prompt("Введите ключ доступа (APP_ACCESS_KEY) для запуска вне Telegram:", current || "");
-      if (entered === null) return "";
-      const clean = String(entered).trim();
-      saveKey(clean);
-      return clean;
-    }
-
-    function changeAppKey() {
-      const updated = promptForKey(true);
-      if (updated) {
-        showToast("Ключ сохранён, обновляем данные...");
-        fetchStatus(false);
+      } else if (tab === "stats") {
+        document.getElementById("statusBox").classList.add("open");
       }
     }
 
-    function setBusy(isBusy) {
-      state.busy = isBusy;
-      document.getElementById("btnEngine").disabled = isBusy;
-      document.getElementById("btnGuard").disabled = isBusy;
-      const ico = document.getElementById("refreshSvg");
-      ico.classList.toggle("spin", isBusy);
+    function fmtTemp(v) {
+      if (v === undefined || v === null || v === "") return "--°C";
+      const n = Number(v);
+      return Number.isNaN(n) ? "--°C" : `${n > 0 ? "+" : ""}${n}°C`;
     }
 
-    function fmtTemp(val) {
-      if (val === undefined || val === null || val === "") return "--°";
-      const n = Number(val);
-      if (Number.isNaN(n)) return "--°";
-      return `${n > 0 ? "+" : ""}${n}°`;
-    }
-
-    function fmtBat(val) {
-      if (val === undefined || val === null || val === "") return "-- V";
-      const n = Number(val);
-      if (Number.isNaN(n)) return "-- V";
-      return `${n.toFixed(1)} V`;
+    function fmtBat(v) {
+      if (v === undefined || v === null || v === "") return "-- V";
+      const n = Number(v);
+      return Number.isNaN(n) ? "-- V" : `${n.toFixed(1)} V`;
     }
 
     function renderUI(raw) {
       const dev = (raw && (raw.data || raw)) || {};
       const st = dev.state || {};
       const common = dev.common || {};
+      const pos = dev.position || {};
 
       if (dev.alias) {
-        document.getElementById("carName").textContent = String(dev.alias);
+        document.getElementById("carAlias").textContent = String(dev.alias);
       }
 
       const isArmed = st.arm !== undefined ? Boolean(st.arm) : state.armed;
       const isRunning = Boolean(st.ign || st.run || st.webasto || st.rstart);
-
-      const cabinRaw = common.ctemp !== undefined && common.ctemp !== null ? common.ctemp : dev.ctemp;
-      const engineRaw = common.etemp !== undefined && common.etemp !== null ? common.etemp : dev.etemp;
-      const batRaw = dev.battery !== undefined && dev.battery !== null ? dev.battery : common.battery;
-
-      const batStr = fmtBat(batRaw);
       state.armed = isArmed;
       state.ign = isRunning;
 
-      document.getElementById("tempCabin").textContent = fmtTemp(cabinRaw);
-      document.getElementById("tempEngine").textContent = fmtTemp(engineRaw);
-      document.getElementById("batteryVal").textContent = batStr;
-      document.getElementById("batteryTop").textContent = batStr;
+      const cabinRaw = common.ctemp !== undefined && common.ctemp !== null ? common.ctemp : dev.ctemp;
+      const engRaw = common.etemp !== undefined && common.etemp !== null ? common.etemp : dev.etemp;
+      const batRaw = dev.battery !== undefined && dev.battery !== null ? dev.battery : common.battery;
 
-      const batNum = Number(batRaw);
-      document.getElementById("batIcon").classList.toggle("low", !Number.isNaN(batNum) && batNum > 0 && batNum < 12.1);
+      const batStr = fmtBat(batRaw);
+      const cabinStr = fmtTemp(cabinRaw);
+      const engStr = fmtTemp(engRaw);
 
-      document.body.classList.toggle("is-running", isRunning);
-      document.getElementById("engineTitle").textContent = isRunning ? "Двигатель запущен" : "Двигатель остановлен";
-      document.getElementById("btnEngineLabel").textContent = isRunning ? "Остановить двигатель" : "Запустить";
-      document.getElementById("headlightPath").setAttribute("fill", isRunning ? "#6ee7b7" : "#e2e8f0");
+      document.getElementById("batMain").textContent = batStr;
+      document.getElementById("guardMain").textContent = isArmed ? "Охрана" : "Снято";
+      document.getElementById("ignMain").textContent = isRunning ? "Двигатель запущен" : "Двигатель выкл";
+      document.getElementById("cabinMain").textContent = cabinStr;
+      document.getElementById("engTempSub").textContent = `ДВС ${engStr}`;
+      document.getElementById("boxCabin").textContent = cabinStr;
+      document.getElementById("boxEngine").textContent = engStr;
 
-      const guardPill = document.getElementById("guardPill");
-      const guardText = document.getElementById("guardText");
-      const guardSvg = document.getElementById("guardSvg");
-      const btnGuardLabel = document.getElementById("btnGuardLabel");
-      const btnGuardIcon = document.getElementById("btnGuardIcon");
+      document.getElementById("tileClose").classList.toggle("active-red", isArmed);
+      document.getElementById("tileOpen").classList.toggle("active-green", !isArmed);
+      document.getElementById("tileEngine").classList.toggle("active-green", isRunning);
+      document.getElementById("tileEngineLbl").textContent = isRunning ? "Остановить двигатель" : "Запустить двигатель";
 
-      if (isArmed) {
-        guardPill.classList.remove("unlocked");
-        guardText.textContent = "Охрана";
-        btnGuardLabel.textContent = "Снять с охраны";
-        const lockPath = '<rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path>';
-        guardSvg.innerHTML = lockPath;
-        btnGuardIcon.innerHTML = lockPath;
-      } else {
-        guardPill.classList.add("unlocked");
-        guardText.textContent = "Снято";
-        btnGuardLabel.textContent = "Поставить на охрану";
-        const unlockPath = '<rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 9.9-1"></path>';
-        guardSvg.innerHTML = unlockPath;
-        btnGuardIcon.innerHTML = unlockPath;
+      if (pos.x !== undefined && pos.y !== undefined) {
+        const coords = `${Number(pos.y).toFixed(6)}, ${Number(pos.x).toFixed(6)}`;
+        document.getElementById("geoSub").textContent = coords;
+        document.getElementById("geoCoords").textContent = `Широта/Долгота: ${coords}`;
       }
 
+      document.getElementById("statusDetails").textContent =
+        `Охрана: ${isArmed ? "включена" : "снята"} · Двигатель: ${isRunning ? "работает" : "остановлен"} · АКБ: ${batStr} · Салон: ${cabinStr} · ДВС: ${engStr}`;
+
       const now = new Date();
-      const hh = String(now.getHours()).padStart(2, "0");
-      const mm = String(now.getMinutes()).padStart(2, "0");
-      document.getElementById("updatedSub").textContent = `Обновлено в ${hh}:${mm}`;
-      document.getElementById("connDot").classList.remove("offline");
+      document.getElementById("updTime").textContent = `· ${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
+      document.getElementById("connDot").classList.remove("off");
+      document.getElementById("connText").textContent = "Подключен";
     }
 
     async function callBackend(action, onSuccess) {
-      const bodyPayload = { action };
-
-      if (hasTelegramInitData) {
-        bodyPayload.initData = String(tg.initData).trim();
+      const payload = { action };
+      if (hasInitData) {
+        payload.initData = String(tg.initData).trim();
       } else {
-        let appKey = getSavedKey();
-        if (!appKey) {
-          appKey = promptForKey(true);
+        let key = (localStorage.getItem(STORAGE_KEY) || "").trim();
+        if (!key) {
+          const entered = window.prompt("Введите ключ доступа (APP_ACCESS_KEY):", "");
+          if (entered === null || !entered.trim()) {
+            showToast("Требуется ключ доступа для запуска вне Telegram");
+            return;
+          }
+          key = entered.trim();
+          localStorage.setItem(STORAGE_KEY, key);
         }
-        if (!appKey) {
-          document.getElementById("connDot").classList.add("offline");
-          showToast("Укажите ключ доступа для запуска вне Telegram");
-          return;
-        }
-        bodyPayload.appKey = appKey;
+        payload.appKey = key;
       }
 
-      setBusy(true);
+      state.busy = true;
       try {
         const resp = await fetch(BACKEND_URL, {
           method: "POST",
           headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify(bodyPayload)
+          body: JSON.stringify(payload)
         });
         const res = await resp.json();
-        setBusy(false);
+        state.busy = false;
 
         if (!res || !res.ok) {
-          document.getElementById("connDot").classList.add("offline");
-          showToast((res && res.error) || "Ошибка выполнения команды");
+          document.getElementById("connDot").classList.add("off");
+          document.getElementById("connText").textContent = "Нет связи";
+          showToast((res && res.error) || "Ошибка выполнения");
           return;
         }
         onSuccess(res);
       } catch (err) {
-        setBusy(false);
-        document.getElementById("connDot").classList.add("offline");
+        state.busy = false;
+        document.getElementById("connDot").classList.add("off");
+        document.getElementById("connText").textContent = "Нет связи";
         showToast("Ошибка сети: " + (err && err.message ? err.message : err));
       }
     }
@@ -755,37 +668,27 @@
       });
     }
 
-    function confirmAndSend(type) {
+    function sendCmd(cmd, question) {
       if (state.busy) return;
-
-      let cmd = "";
-      let question = "";
-
-      if (type === "engine") {
-        cmd = state.ign ? "ign_stop" : "ign_start";
-        question = state.ign ? "Остановить двигатель?" : "Запустить двигатель автомобиля?";
-      } else if (type === "security") {
-        cmd = state.armed ? "disarm" : "arm";
-        question = state.armed ? "Снять автомобиль с охраны?" : "Поставить автомобиль на охрану?";
-      }
-
-      const execute = () => {
-        if (tg && tg.HapticFeedback) {
-          tg.HapticFeedback.impactOccurred("medium");
-        }
+      const run = () => {
         showToast("Отправка команды...");
         callBackend(cmd, () => {
           showToast("Команда отправлена");
           setTimeout(() => fetchStatus(false), 3500);
         });
       };
-
       if (tg && tg.showConfirm) {
-        tg.showConfirm(question, (ok) => {
-          if (ok) execute();
-        });
+        tg.showConfirm(question, (ok) => { if (ok) run(); });
       } else if (confirm(question)) {
-        execute();
+        run();
+      }
+    }
+
+    function toggleEngine() {
+      if (state.ign) {
+        sendCmd("ign_stop", "Остановить двигатель?");
+      } else {
+        sendCmd("ign_start", "Запустить двигатель автомобиля?");
       }
     }
 
