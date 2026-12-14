@@ -312,6 +312,82 @@
       display: block;
     }
 
+    /* Виджет ёмкости с бензином */
+    .fuel-tank-card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 13px 14px;
+      display: grid;
+      grid-template-columns: 64px 1fr;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .fuel-tank-card.compact {
+      padding: 11px 12px;
+      grid-template-columns: 54px 1fr;
+      gap: 12px;
+    }
+
+    .fuel-vessel {
+      position: relative;
+      width: 64px;
+      height: 96px;
+      border-radius: 15px;
+      border: 2px solid rgba(255, 255, 255, 0.22);
+      background: rgba(9, 11, 16, 0.88);
+      overflow: hidden;
+      box-shadow: inset 0 0 16px rgba(0, 0, 0, 0.65);
+    }
+
+    .fuel-tank-card.compact .fuel-vessel {
+      width: 54px;
+      height: 78px;
+      border-radius: 13px;
+    }
+
+    .fuel-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .fuel-wave-group {
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .fuel-wave-back {
+      animation: fuelWaveShift 5.5s ease-in-out infinite;
+      opacity: 0.55;
+    }
+
+    .fuel-wave-front {
+      animation: fuelWaveShift 3.6s ease-in-out infinite reverse;
+    }
+
+    @keyframes fuelWaveShift {
+      0%, 100% { transform: translateX(0px); }
+      50% { transform: translateX(-18px); }
+    }
+
+    .fuel-center-pct {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 800;
+      color: #ffffff;
+      text-shadow: 0 1px 8px rgba(0, 0, 0, 0.9);
+      pointer-events: none;
+    }
+
+    .fuel-tank-card.compact .fuel-center-pct {
+      font-size: 12.5px;
+    }
+
     .map-actions {
       display: flex;
       gap: 8px;
@@ -1016,6 +1092,33 @@
         </button>
       </div>
 
+      <!-- ЁМКОСТЬ С ТОПЛИВОМ НА ГЛАВНОЙ -->
+      <div class="fuel-tank-card compact" onclick="switchTab('stats')" style="cursor: pointer;">
+        <div class="fuel-vessel">
+          <svg class="fuel-svg" viewBox="0 0 76 112" preserveAspectRatio="none">
+            <g class="fuel-wave-group fuel-wave-group-sync" style="transform: translateY(46px);">
+              <path
+                class="fuel-wave-back fuel-wave-fill"
+                fill="#22c55e"
+                d="M-20 4 Q-5 -2 10 4 T40 4 T70 4 T100 4 L100 130 L-20 130 Z"
+              />
+              <path
+                class="fuel-wave-front fuel-wave-fill"
+                fill="#22c55e"
+                d="M-20 0 Q-3 6 14 0 T48 0 T82 0 T112 0 L112 130 L-20 130 Z"
+              />
+            </g>
+          </svg>
+          <div class="fuel-center-pct fuel-pct-sync">--%</div>
+        </div>
+
+        <div>
+          <div class="stat-k">Топливо в баке (57 л)</div>
+          <div class="stat-v fuel-liters-sync" style="margin-top: 2px;">—</div>
+          <div class="info-sub fuel-zone-sync" style="margin-top: 3px;">Ожидание телеметрии</div>
+        </div>
+      </div>
+
       <div class="info-card" onclick="toggleBox('geoBox')">
         <div class="info-left">
           <div class="info-ico">
@@ -1279,15 +1382,36 @@
       </div>
     </div>
 
-    <div class="stat-grid">
-      <div class="stat-box">
-        <div class="stat-k">Остаток топлива в баке</div>
-        <div id="stFuelTank" class="stat-v">—</div>
+    <!-- ЁМКОСТЬ С ТОПЛИВОМ В СТАТИСТИКЕ -->
+    <div class="fuel-tank-card">
+      <div class="fuel-vessel">
+        <svg class="fuel-svg" viewBox="0 0 76 112" preserveAspectRatio="none">
+          <g class="fuel-wave-group fuel-wave-group-sync" style="transform: translateY(46px);">
+            <path
+              class="fuel-wave-back fuel-wave-fill"
+              fill="#22c55e"
+              d="M-20 4 Q-5 -2 10 4 T40 4 T70 4 T100 4 L100 130 L-20 130 Z"
+            />
+            <path
+              class="fuel-wave-front fuel-wave-fill"
+              fill="#22c55e"
+              d="M-20 0 Q-3 6 14 0 T48 0 T82 0 T112 0 L112 130 L-20 130 Z"
+            />
+          </g>
+        </svg>
+        <div class="fuel-center-pct fuel-pct-sync">--%</div>
       </div>
-      <div class="stat-box">
-        <div class="stat-k">Одометр / Учёт</div>
-        <div id="stOdometer" class="stat-v">—</div>
+
+      <div>
+        <div class="stat-k">Остаток топлива в баке (57 л)</div>
+        <div id="stFuelTank" class="stat-v fuel-liters-sync">—</div>
+        <div class="info-sub fuel-zone-sync" style="margin-top: 4px;">Ожидание телеметрии</div>
       </div>
+    </div>
+
+    <div class="stat-box">
+      <div class="stat-k">Одометр / Учёт</div>
+      <div id="stOdometer" class="stat-v">—</div>
     </div>
 
     <div class="kv-card">
@@ -1435,6 +1559,7 @@
     const STORAGE_KEY = "starline_app_access_key";
     const CONSUMPTION_KEY = "starline_fuel_consumption";
     const CLIMATE_PREFS_KEY = "starline_climate_prefs_v1";
+    const TANK_LITERS = 57;
 
     const tg = window.Telegram && window.Telegram.WebApp;
     const hasInitData = Boolean(tg && tg.initData && String(tg.initData).trim().length > 0);
@@ -1639,15 +1764,65 @@
       });
     }
 
+    function getFuelPalette_(pct) {
+      if (pct < 15) {
+        return { color: "#ef4444", textColor: "#f87171", label: "Критически мало · <15%" };
+      }
+      if (pct <= 30) {
+        return { color: "#eab308", textColor: "#facc15", label: "Скоро заправка · 15–30%" };
+      }
+      return { color: "#22c55e", textColor: "#4ade80", label: "Норма · >30%" };
+    }
+
+    function renderFuelVessel(pct, lit) {
+      const pctEls = document.querySelectorAll(".fuel-pct-sync");
+      const waveGroups = document.querySelectorAll(".fuel-wave-group-sync");
+      const waveFills = document.querySelectorAll(".fuel-wave-fill");
+      const litersEls = document.querySelectorAll(".fuel-liters-sync");
+      const zoneEls = document.querySelectorAll(".fuel-zone-sync");
+
+      if (pct === null || Number.isNaN(pct)) {
+        pctEls.forEach((el) => { el.textContent = "—"; });
+        litersEls.forEach((el) => { el.textContent = "Нет в телеметрии"; });
+        zoneEls.forEach((el) => {
+          el.textContent = "Нет данных о баке";
+          el.style.color = "var(--muted)";
+        });
+        return;
+      }
+
+      const clamped = Math.max(0, Math.min(100, Number(pct)));
+      const translateY = Math.round(112 - (clamped / 100) * 108);
+      const pal = getFuelPalette_(clamped);
+      const litersText = lit !== null ? `~${lit.toFixed(1)} л · ${Math.round(clamped)}%` : `${Math.round(clamped)}%`;
+
+      waveGroups.forEach((g) => { g.style.transform = `translateY(${translateY}px)`; });
+      waveFills.forEach((w) => { w.setAttribute("fill", pal.color); });
+      pctEls.forEach((el) => { el.textContent = `${Math.round(clamped)}%`; });
+      litersEls.forEach((el) => { el.textContent = litersText; });
+      zoneEls.forEach((el) => {
+        el.textContent = pal.label;
+        el.style.color = pal.textColor;
+      });
+    }
+
     function fmtFuelTank(ft) {
-      if (!ft || typeof ft !== "object") return "Нет в телеметрии";
+      if (!ft || typeof ft !== "object") {
+        renderFuelVessel(null, null);
+        return "Нет в телеметрии";
+      }
+      const pct = (ft.percent !== undefined && ft.percent !== null && !Number.isNaN(Number(ft.percent)))
+        ? Number(ft.percent)
+        : null;
+      const lit = (ft.liters !== undefined && ft.liters !== null && !Number.isNaN(Number(ft.liters)))
+        ? Number(ft.liters)
+        : (pct !== null ? (TANK_LITERS * pct) / 100 : null);
+
+      renderFuelVessel(pct, lit);
+
       const parts = [];
-      if (ft.liters !== undefined && ft.liters !== null && !Number.isNaN(Number(ft.liters))) {
-        parts.push(`${Number(ft.liters).toFixed(1)} л`);
-      }
-      if (ft.percent !== undefined && ft.percent !== null && !Number.isNaN(Number(ft.percent))) {
-        parts.push(`${Math.round(Number(ft.percent))}%`);
-      }
+      if (lit !== null) parts.push(`${lit.toFixed(1)} л`);
+      if (pct !== null) parts.push(`${Math.round(pct)}%`);
       return parts.length ? parts.join(" · ") : "Нет в телеметрии";
     }
 
