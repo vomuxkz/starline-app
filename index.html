@@ -4,6 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#090b10" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Jetour 820ARJ01" />
   <title>Jetour X70 Plus</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
@@ -40,8 +43,8 @@
       width: 100%;
       padding: 16px 18px 18px;
       background:
-        linear-gradient(180deg, rgba(9, 11, 16, 0.72) 0%, rgba(9, 11, 16, 0.25) 45%, rgba(9, 11, 16, 0.96) 100%),
-        url("./jetour.jpg") center 58% / cover no-repeat,
+        linear-gradient(180deg, rgba(9, 11, 16, 0.72) 0%, rgba(9, 11, 16, 0.14) 45%, rgba(9, 11, 16, 0.97) 100%),
+        url("./jetour.jpg") center 55% / cover no-repeat,
         radial-gradient(circle at 50% 35%, #273043 0%, #090b10 75%);
     }
 
@@ -99,32 +102,16 @@
     }
 
     .car-spacer {
-      height: 155px;
-      display: flex;
-      align-items: flex-end;
-      justify-content: center;
+      height: 185px;
       position: relative;
       z-index: 2;
-    }
-
-    .plate-tag {
-      background: #f8fafc;
-      color: #090b10;
-      font-weight: 800;
-      font-size: 12px;
-      letter-spacing: 0.7px;
-      padding: 3px 9px;
-      border-radius: 5px;
-      border: 1px solid rgba(255, 255, 255, 0.6);
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.6);
-      margin-bottom: 4px;
     }
 
     .summary-strip {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 8px;
-      margin-top: 10px;
+      margin-top: 6px;
       position: relative;
       z-index: 2;
     }
@@ -353,9 +340,7 @@
       </button>
     </div>
 
-    <div class="car-spacer">
-      <div class="plate-tag">820ARJ01 · KZ</div>
-    </div>
+    <div class="car-spacer"></div>
 
     <div class="summary-strip">
       <div class="sum-item">
