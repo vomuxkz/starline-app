@@ -12,8 +12,8 @@
   <style>
     :root {
       --bg: #090b10;
-      --panel: rgba(20, 24, 34, 0.86);
-      --panel-2: rgba(28, 33, 46, 0.92);
+      --panel: rgba(20, 24, 34, 0.88);
+      --panel-2: rgba(27, 32, 45, 0.95);
       --line: rgba(255, 255, 255, 0.09);
       --text: #f8fafc;
       --muted: #94a3b8;
@@ -34,7 +34,7 @@
       background: var(--bg);
       color: var(--text);
       min-height: 100vh;
-      padding-bottom: 78px;
+      padding-bottom: 82px;
       overflow-x: hidden;
     }
 
@@ -102,7 +102,7 @@
     }
 
     .car-spacer {
-      height: 185px;
+      height: 175px;
       position: relative;
       z-index: 2;
     }
@@ -150,7 +150,7 @@
     }
 
     .content {
-      padding: 4px 16px 16px;
+      padding: 6px 16px 16px;
       display: flex;
       flex-direction: column;
       gap: 12px;
@@ -259,13 +259,170 @@
       display: block;
     }
 
+    .tab-page {
+      display: none;
+      padding: 16px;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .tab-page.active {
+      display: flex;
+    }
+
+    .page-title {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+
+    .page-sub {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .seg-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      padding: 4px;
+    }
+
+    .seg-btn {
+      padding: 8px 6px;
+      border: none;
+      border-radius: 10px;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .seg-btn.active {
+      background: var(--panel-2);
+      color: var(--text);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+    }
+
+    .mileage-hero {
+      background: linear-gradient(145deg, rgba(30, 36, 52, 0.92), rgba(16, 20, 30, 0.94));
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 15px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .mileage-val {
+      font-size: 24px;
+      font-weight: 800;
+      margin-top: 4px;
+    }
+
+    .mileage-meta {
+      text-align: right;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .action-list-btn {
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: 15px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+    }
+
+    .action-list-btn.danger {
+      background: linear-gradient(135deg, rgba(225, 29, 72, 0.25), rgba(136, 19, 55, 0.25));
+      border-color: rgba(251, 113, 133, 0.35);
+    }
+
+    .action-list-btn.success {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.22), rgba(6, 95, 70, 0.22));
+      border-color: rgba(110, 231, 183, 0.35);
+    }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .stat-box {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      padding: 13px 14px;
+    }
+
+    .stat-k {
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .stat-v {
+      font-size: 16px;
+      font-weight: 700;
+      margin-top: 4px;
+      word-break: break-word;
+    }
+
+    .kv-card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 13px;
+    }
+
+    .kv-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      padding-bottom: 8px;
+    }
+
+    .kv-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .kv-label {
+      color: var(--muted);
+    }
+
+    .kv-val {
+      font-weight: 600;
+      text-align: right;
+      word-break: break-all;
+    }
+
     .bottom-nav {
       position: fixed;
       left: 0;
       right: 0;
       bottom: 0;
       height: 68px;
-      background: rgba(13, 16, 23, 0.94);
+      background: rgba(13, 16, 23, 0.95);
       backdrop-filter: blur(16px);
       border-top: 1px solid var(--line);
       display: grid;
@@ -318,159 +475,300 @@
 <body>
   <div id="toast" class="toast"></div>
 
-  <section class="hero">
-    <div class="header-row">
-      <div>
-        <div class="car-title">
-          <span id="carAlias">Jetour X70 Plus</span>
-          <span style="font-size: 14px; color: var(--muted);">⌄</span>
-        </div>
-        <div class="conn-row">
-          <span id="connDot" class="dot"></span>
-          <span id="connText">Подключен</span>
-          <span id="updTime" style="color: var(--muted); font-size: 11.5px;"></span>
-        </div>
-      </div>
-
-      <button class="icon-circle" onclick="fetchStatus(true)" title="Обновить данные">
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <polyline points="23 4 23 10 17 10"></polyline>
-          <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
-        </svg>
-      </button>
-    </div>
-
-    <div class="car-spacer"></div>
-
-    <div class="summary-strip">
-      <div class="sum-item">
-        <div class="sum-ico">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <rect x="1" y="6" width="18" height="12" rx="2"></rect>
-            <line x1="23" y1="13" x2="23" y2="11"></line>
-          </svg>
-        </div>
+  <!-- ВКЛАДКА 1: ГЛАВНАЯ -->
+  <div id="page-home" class="tab-page active" style="padding: 0 0 12px 0;">
+    <section class="hero">
+      <div class="header-row">
         <div>
-          <div id="batMain" class="sum-main">-- V</div>
-          <div class="sum-sub">АКБ</div>
+          <div class="car-title">
+            <span id="carAlias">Jetour X70 Plus</span>
+            <span style="font-size: 14px; color: var(--muted);">⌄</span>
+          </div>
+          <div class="conn-row">
+            <span id="connDot" class="dot"></span>
+            <span id="connText">Подключен</span>
+            <span id="updTime" style="color: var(--muted); font-size: 11.5px;"></span>
+          </div>
         </div>
+
+        <button class="icon-circle" onclick="fetchStatus(true)" title="Обновить данные">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="23 4 23 10 17 10"></polyline>
+            <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+          </svg>
+        </button>
       </div>
 
-      <div class="sum-item">
-        <div class="sum-ico">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <div class="car-spacer"></div>
+
+      <div class="summary-strip">
+        <div class="sum-item">
+          <div class="sum-ico">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="1" y="6" width="18" height="12" rx="2"></rect>
+              <line x1="23" y1="13" x2="23" y2="11"></line>
+            </svg>
+          </div>
+          <div>
+            <div id="batMain" class="sum-main">-- V</div>
+            <div class="sum-sub">АКБ</div>
+          </div>
+        </div>
+
+        <div class="sum-item">
+          <div class="sum-ico">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="11" width="18" height="11" rx="2"></rect>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+            </svg>
+          </div>
+          <div>
+            <div id="guardMain" class="sum-main">Охрана</div>
+            <div id="ignMain" class="sum-sub">Двигатель выкл</div>
+          </div>
+        </div>
+
+        <div class="sum-item">
+          <div class="sum-ico">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"></path>
+            </svg>
+          </div>
+          <div>
+            <div id="cabinMain" class="sum-main">--°C</div>
+            <div id="engTempSub" class="sum-sub">ДВС --°C</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <main class="content">
+      <div class="tiles">
+        <button id="tileClose" class="tile active-red" onclick="sendCmd('arm', 'Поставить на охрану?')">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <rect x="3" y="11" width="18" height="11" rx="2"></rect>
             <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
           </svg>
-        </div>
-        <div>
-          <div id="guardMain" class="sum-main">Охрана</div>
-          <div id="ignMain" class="sum-sub">Двигатель выкл</div>
-        </div>
-      </div>
+          <span>Закрыть</span>
+        </button>
 
-      <div class="sum-item">
-        <div class="sum-ico">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"></path>
+        <button id="tileOpen" class="tile" onclick="sendCmd('disarm', 'Снять с охраны?')">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="11" width="18" height="11" rx="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 9.9-1"></path>
           </svg>
-        </div>
-        <div>
-          <div id="cabinMain" class="sum-main">--°C</div>
-          <div id="engTempSub" class="sum-sub">ДВС --°C</div>
-        </div>
-      </div>
-    </div>
-  </section>
+          <span>Открыть</span>
+        </button>
 
-  <main class="content">
-    <div class="tiles">
-      <button id="tileClose" class="tile active-red" onclick="sendCmd('arm', 'Поставить на охрану?')">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <rect x="3" y="11" width="18" height="11" rx="2"></rect>
-          <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
-        </svg>
-        <span>Закрыть</span>
-      </button>
-
-      <button id="tileOpen" class="tile" onclick="sendCmd('disarm', 'Снять с охраны?')">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <rect x="3" y="11" width="18" height="11" rx="2"></rect>
-          <path d="M7 11V7a5 5 0 0 1 9.9-1"></path>
-        </svg>
-        <span>Открыть</span>
-      </button>
-
-      <button id="tileEngine" class="tile" onclick="toggleEngine()">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <path d="M18.36 6.64a9 9 0 1 1-12.73 0"></path>
-          <line x1="12" y1="2" x2="12" y2="12"></line>
-        </svg>
-        <span id="tileEngineLbl">Запустить двигатель</span>
-      </button>
-
-      <button class="tile" onclick="toggleBox('climateBox')">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <path d="M9.59 4.59A2 2 0 1 1 11 8H2m10.59 11.41A2 2 0 1 0 14 16H2m15.73-8.27A2.5 2.5 0 1 1 19.5 12H2"></path>
-        </svg>
-        <span>Климат</span>
-      </button>
-    </div>
-
-    <div id="climateBox" class="detail-box">
-      Салон: <strong id="boxCabin">--°C</strong> · Двигатель: <strong id="boxEngine">--°C</strong>
-    </div>
-
-    <div class="info-card" onclick="toggleBox('geoBox')">
-      <div class="info-left">
-        <div class="info-ico">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
-            <circle cx="12" cy="10" r="3"></circle>
+        <button id="tileEngine" class="tile" onclick="toggleEngine()">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18.36 6.64a9 9 0 1 1-12.73 0"></path>
+            <line x1="12" y1="2" x2="12" y2="12"></line>
           </svg>
-        </div>
-        <div>
-          <div class="info-title">Локация автомобиля</div>
-          <div id="geoSub" class="info-sub">Нажмите, чтобы посмотреть координаты</div>
-        </div>
-      </div>
-      <span style="color: var(--muted);">›</span>
-    </div>
+          <span id="tileEngineLbl">Запустить двигатель</span>
+        </button>
 
-    <div id="geoBox" class="detail-box">
-      <span id="geoCoords">Координаты не получены</span>
-    </div>
-
-    <div class="info-card" onclick="toggleBox('statusBox')">
-      <div class="info-left">
-        <div class="info-ico">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M5 17h14v-5l-2-5H7L5 12v5z"></path>
-            <circle cx="7.5" cy="17" r="1.5"></circle>
-            <circle cx="16.5" cy="17" r="1.5"></circle>
+        <button class="tile" onclick="toggleBox('climateBox')">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M9.59 4.59A2 2 0 1 1 11 8H2m10.59 11.41A2 2 0 1 0 14 16H2m15.73-8.27A2.5 2.5 0 1 1 19.5 12H2"></path>
           </svg>
-        </div>
-        <div>
-          <div class="info-title">Статус автомобиля</div>
-          <div id="statusSub" class="info-sub">Заряд АКБ, температуры, состояние охраны</div>
-        </div>
+          <span>Климат</span>
+        </button>
       </div>
-      <span style="color: var(--muted);">›</span>
+
+      <div id="climateBox" class="detail-box">
+        Салон: <strong id="boxCabin">--°C</strong> · Двигатель: <strong id="boxEngine">--°C</strong>
+      </div>
+
+      <div class="info-card" onclick="toggleBox('geoBox')">
+        <div class="info-left">
+          <div class="info-ico">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+              <circle cx="12" cy="10" r="3"></circle>
+            </svg>
+          </div>
+          <div>
+            <div class="info-title">Локация автомобиля</div>
+            <div id="geoSub" class="info-sub">Нажмите, чтобы посмотреть координаты</div>
+          </div>
+        </div>
+        <span style="color: var(--muted);">›</span>
+      </div>
+
+      <div id="geoBox" class="detail-box">
+        <span id="geoCoords">Координаты не получены</span>
+      </div>
+
+      <div class="info-card" onclick="toggleBox('statusBox')">
+        <div class="info-left">
+          <div class="info-ico">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M5 17h14v-5l-2-5H7L5 12v5z"></path>
+              <circle cx="7.5" cy="17" r="1.5"></circle>
+              <circle cx="16.5" cy="17" r="1.5"></circle>
+            </svg>
+          </div>
+          <div>
+            <div class="info-title">Статус автомобиля</div>
+            <div id="statusSub" class="info-sub">Заряд АКБ, температуры, состояние охраны</div>
+          </div>
+        </div>
+        <span style="color: var(--muted);">›</span>
+      </div>
+
+      <div id="statusBox" class="detail-box">
+        <span id="statusDetails">Ожидание телеметрии...</span>
+      </div>
+    </main>
+  </div>
+
+  <!-- ВКЛАДКА 2: УПРАВЛЕНИЕ -->
+  <div id="page-control" class="tab-page">
+    <div class="page-title">Управление</div>
+    <div class="page-sub">Прямые команды через StarLine WebAPI</div>
+
+    <button class="action-list-btn success" onclick="sendCmd('ign_start', 'Запустить двигатель автомобиля?')">
+      <span>Запустить двигатель</span>
+      <span>ign_start</span>
+    </button>
+
+    <button class="action-list-btn danger" onclick="sendCmd('ign_stop', 'Остановить двигатель?')">
+      <span>Остановить двигатель</span>
+      <span>ign_stop</span>
+    </button>
+
+    <button class="action-list-btn" onclick="sendCmd('arm', 'Поставить автомобиль на охрану?')">
+      <span>Поставить на охрану</span>
+      <span>arm</span>
+    </button>
+
+    <button class="action-list-btn" onclick="sendCmd('disarm', 'Снять автомобиль с охраны?')">
+      <span>Снять с охраны</span>
+      <span>disarm</span>
+    </button>
+
+    <button class="action-list-btn" onclick="fetchStatus(true)">
+      <span>Обновить телеметрию сейчас</span>
+      <span>status</span>
+    </button>
+  </div>
+
+  <!-- ВКЛАДКА 3: СТАТИСТИКА -->
+  <div id="page-stats" class="tab-page">
+    <div class="page-title">Статистика и пробег</div>
+    <div class="page-sub">Фиксация пробега по дням, неделям и месяцам при опросах</div>
+
+    <div class="seg-bar">
+      <button id="seg-day" class="seg-btn active" onclick="setPeriod('day')">День</button>
+      <button id="seg-week" class="seg-btn" onclick="setPeriod('week')">Неделя</button>
+      <button id="seg-month" class="seg-btn" onclick="setPeriod('month')">Месяц</button>
     </div>
 
-    <div id="statusBox" class="detail-box">
-      <span id="statusDetails">Ожидание телеметрии...</span>
+    <div class="mileage-hero">
+      <div>
+        <div id="periodTitle" class="stat-k">Пробег за сегодня</div>
+        <div id="periodMileageVal" class="mileage-val">0.0 км</div>
+      </div>
+      <div class="mileage-meta">
+        <div>Всего учтено: <strong id="totalMileageVal">0.0 км</strong></div>
+        <div id="periodKeyLabel">—</div>
+      </div>
     </div>
-  </main>
+
+    <div class="kv-card">
+      <div class="kv-label" style="font-weight: 600; color: var(--text);">История по периодам</div>
+      <div id="mileageHistoryList" style="display: flex; flex-direction: column; gap: 8px; font-size: 12.5px;">
+        <span style="color: var(--muted);">Данные появятся после обновления статуса</span>
+      </div>
+    </div>
+
+    <div class="stat-grid">
+      <div class="stat-box">
+        <div class="stat-k">Напряжение АКБ</div>
+        <div id="stBattery" class="stat-v">-- V</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-k">Температура салона</div>
+        <div id="stCabin" class="stat-v">--°C</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-k">Температура двигателя</div>
+        <div id="stEngine" class="stat-v">--°C</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-k">Охрана / Двигатель</div>
+        <div id="stStates" class="stat-v">--</div>
+      </div>
+    </div>
+
+    <div class="kv-card">
+      <div class="kv-row">
+        <span class="kv-label">Координаты (Lat, Lon)</span>
+        <span id="stCoords" class="kv-val">—</span>
+      </div>
+      <div class="kv-row">
+        <span class="kv-label">Сигналы GSM / GPS</span>
+        <span id="stSignals" class="kv-val">—</span>
+      </div>
+      <div class="kv-row">
+        <span class="kv-label">Серийный номер</span>
+        <span id="stSn" class="kv-val">—</span>
+      </div>
+      <div class="kv-row">
+        <span class="kv-label">Прошивка блока</span>
+        <span id="stFw" class="kv-val">—</span>
+      </div>
+      <div class="kv-row">
+        <span class="kv-label">Активность</span>
+        <span id="stActivity" class="kv-val">—</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ВКЛАДКА 4: НАСТРОЙКИ -->
+  <div id="page-settings" class="tab-page">
+    <div class="page-title">Настройки</div>
+    <div class="page-sub">Параметры приложения и доступа вне Telegram</div>
+
+    <div class="kv-card">
+      <div class="kv-row">
+        <span class="kv-label">Автомобиль</span>
+        <span class="kv-val">Jetour X70 Plus</span>
+      </div>
+      <div class="kv-row">
+        <span class="kv-label">Госномер</span>
+        <span class="kv-val">820ARJ01 · KZ</span>
+      </div>
+      <div class="kv-row">
+        <span class="kv-label">ID устройства</span>
+        <span id="setDeviceId" class="kv-val">868613068893180</span>
+      </div>
+      <div class="kv-row">
+        <span class="kv-label">Режим запуска</span>
+        <span id="setAuthMode" class="kv-val">—</span>
+      </div>
+    </div>
+
+    <button class="action-list-btn" onclick="editAccessKey()">
+      <span>Указать / сменить ключ доступа (APP_ACCESS_KEY)</span>
+      <span>›</span>
+    </button>
+
+    <button class="action-list-btn danger" onclick="clearAccessKey()">
+      <span>Удалить сохранённый ключ доступа</span>
+      <span>×</span>
+    </button>
+  </div>
 
   <nav class="bottom-nav">
-    <button class="nav-btn active" onclick="setTab(this, 'home')">
+    <button class="nav-btn active" data-tab="home" onclick="switchTab('home')">
       <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
         <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
       </svg>
       <span>Главная</span>
     </button>
-    <button class="nav-btn" onclick="setTab(this, 'control')">
+    <button class="nav-btn" data-tab="control" onclick="switchTab('control')">
       <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
         <line x1="4" y1="21" x2="4" y2="14"></line>
         <line x1="4" y1="10" x2="4" y2="3"></line>
@@ -481,7 +779,7 @@
       </svg>
       <span>Управление</span>
     </button>
-    <button class="nav-btn" onclick="setTab(this, 'stats')">
+    <button class="nav-btn" data-tab="stats" onclick="switchTab('stats')">
       <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
         <line x1="18" y1="20" x2="18" y2="10"></line>
         <line x1="12" y1="20" x2="12" y2="4"></line>
@@ -489,7 +787,7 @@
       </svg>
       <span>Статистика</span>
     </button>
-    <button class="nav-btn" onclick="setTab(this, 'settings')">
+    <button class="nav-btn" data-tab="settings" onclick="switchTab('settings')">
       <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
         <circle cx="12" cy="12" r="3"></circle>
         <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
@@ -509,7 +807,18 @@
       tg.expand();
     }
 
-    let state = { armed: true, ign: false, busy: false };
+    document.getElementById("setAuthMode").textContent = hasInitData
+      ? "Telegram Mini App (initData)"
+      : "Браузер / PWA (APP_ACCESS_KEY)";
+
+    let state = {
+      armed: true,
+      ign: false,
+      busy: false,
+      lastDevice: null,
+      mileageStats: null,
+      period: "day"
+    };
     let toastTimer = null;
 
     function showToast(msg) {
@@ -520,23 +829,44 @@
       toastTimer = setTimeout(() => el.classList.remove("show"), 3200);
     }
 
+    function switchTab(tabName) {
+      document.querySelectorAll(".tab-page").forEach((p) => p.classList.remove("active"));
+      document.querySelectorAll(".nav-btn").forEach((b) => b.classList.remove("active"));
+      const target = document.getElementById(`page-${tabName}`);
+      const btn = document.querySelector(`.nav-btn[data-tab="${tabName}"]`);
+      if (target) target.classList.add("active");
+      if (btn) btn.classList.add("active");
+      if (tabName === "stats" && state.lastDevice) {
+        renderStats(state.lastDevice, state.mileageStats);
+      }
+    }
+
+    function setPeriod(p) {
+      state.period = p;
+      ["day", "week", "month"].forEach((k) => {
+        document.getElementById(`seg-${k}`).classList.toggle("active", k === p);
+      });
+      if (state.lastDevice) {
+        renderStats(state.lastDevice, state.mileageStats);
+      }
+    }
+
     function toggleBox(id) {
       document.getElementById(id).classList.toggle("open");
     }
 
-    function setTab(btn, tab) {
-      document.querySelectorAll(".nav-btn").forEach((b) => b.classList.remove("active"));
-      btn.classList.add("active");
-      if (tab === "settings" && !hasInitData) {
-        const cur = localStorage.getItem(STORAGE_KEY) || "";
-        const next = window.prompt("Ключ доступа (APP_ACCESS_KEY):", cur);
-        if (next !== null) {
-          localStorage.setItem(STORAGE_KEY, next.trim());
-          fetchStatus(true);
-        }
-      } else if (tab === "stats") {
-        document.getElementById("statusBox").classList.add("open");
-      }
+    function editAccessKey() {
+      const cur = (localStorage.getItem(STORAGE_KEY) || "").trim();
+      const next = window.prompt("Введите ключ доступа (APP_ACCESS_KEY):", cur);
+      if (next === null) return;
+      localStorage.setItem(STORAGE_KEY, next.trim());
+      showToast("Ключ сохранён, обновляем данные...");
+      fetchStatus(false);
+    }
+
+    function clearAccessKey() {
+      localStorage.removeItem(STORAGE_KEY);
+      showToast("Ключ доступа удалён");
     }
 
     function fmtTemp(v) {
@@ -551,8 +881,99 @@
       return Number.isNaN(n) ? "-- V" : `${n.toFixed(1)} V`;
     }
 
-    function renderUI(raw) {
+    function fmtTs(ts) {
+      if (!ts) return "—";
+      const sec = Number(ts);
+      if (!sec || Number.isNaN(sec)) return String(ts);
+      const d = new Date(sec > 1e12 ? sec : sec * 1000);
+      return d.toLocaleString("ru-RU", {
+        day: "2-digit",
+        month: "2-digit",
+        hour: "2-digit",
+        minute: "2-digit"
+      });
+    }
+
+    function renderMileage(ms) {
+      const stats = ms || {};
+      const p = state.period;
+      let val = 0;
+      let title = "Пробег за сегодня";
+      let keyStr = stats.dayKey || "—";
+      let histMap = stats.historyDays || {};
+
+      if (p === "week") {
+        val = Number(stats.weekKm || 0);
+        title = "Пробег за неделю";
+        keyStr = stats.weekKey || "—";
+        histMap = stats.historyWeeks || {};
+      } else if (p === "month") {
+        val = Number(stats.monthKm || 0);
+        title = "Пробег за месяц";
+        keyStr = stats.monthKey || "—";
+        histMap = stats.historyMonths || {};
+      } else {
+        val = Number(stats.dayKm || 0);
+      }
+
+      document.getElementById("periodTitle").textContent = title;
+      document.getElementById("periodMileageVal").textContent = `${val.toFixed(1)} км`;
+      document.getElementById("totalMileageVal").textContent = `${Number(stats.totalKm || 0).toFixed(1)} км`;
+      document.getElementById("periodKeyLabel").textContent = `Период: ${keyStr}`;
+
+      const keys = Object.keys(histMap).sort().reverse().slice(0, 7);
+      const listEl = document.getElementById("mileageHistoryList");
+      if (!keys.length) {
+        listEl.innerHTML = '<span style="color: var(--muted);">Пока нет зафиксированных поездок</span>';
+        return;
+      }
+
+      listEl.innerHTML = keys
+        .map((k) => `<div style="display:flex;justify-content:space-between;"><span style="color:var(--muted);">${k}</span><strong>${Number(histMap[k] || 0).toFixed(1)} км</strong></div>`)
+        .join("");
+    }
+
+    function renderStats(dev, ms) {
+      const st = dev.state || {};
+      const common = dev.common || {};
+      const pos = dev.position || {};
+
+      const cabinRaw = common.ctemp !== undefined && common.ctemp !== null ? common.ctemp : dev.ctemp;
+      const engRaw = common.etemp !== undefined && common.etemp !== null ? common.etemp : dev.etemp;
+      const batRaw = dev.battery !== undefined && dev.battery !== null ? dev.battery : common.battery;
+
+      const isArmed = st.arm !== undefined ? Boolean(st.arm) : state.armed;
+      const isRunning = Boolean(st.ign || st.run || st.webasto || st.rstart);
+
+      renderMileage(ms);
+
+      document.getElementById("stBattery").textContent = fmtBat(batRaw);
+      document.getElementById("stCabin").textContent = fmtTemp(cabinRaw);
+      document.getElementById("stEngine").textContent = fmtTemp(engRaw);
+      document.getElementById("stStates").textContent = `${isArmed ? "Охрана" : "Снято"} / ${isRunning ? "ДВС вкл" : "ДВС выкл"}`;
+
+      if (pos.x !== undefined && pos.y !== undefined) {
+        document.getElementById("stCoords").textContent = `${Number(pos.y).toFixed(6)}, ${Number(pos.x).toFixed(6)}`;
+      } else {
+        document.getElementById("stCoords").textContent = "Нет координат";
+      }
+
+      const gsm = common.gsm_lvl !== undefined ? `GSM ${common.gsm_lvl}` : "GSM —";
+      const gps = common.gps_lvl !== undefined ? `GPS ${common.gps_lvl}` : (pos.sat_qty !== undefined ? `SAT ${pos.sat_qty}` : "GPS —");
+      document.getElementById("stSignals").textContent = `${gsm} · ${gps}`;
+      document.getElementById("stSn").textContent = dev.sn || "—";
+      document.getElementById("stFw").textContent = dev.firmware_version || "—";
+      document.getElementById("stActivity").textContent = fmtTs(dev.activity_ts || common.ts);
+      if (dev.device_id) {
+        document.getElementById("setDeviceId").textContent = String(dev.device_id);
+      }
+    }
+
+    function renderUI(raw, ms) {
       const dev = (raw && (raw.data || raw)) || {};
+      state.lastDevice = dev;
+      if (ms) state.mileageStats = ms;
+
       const st = dev.state || {};
       const common = dev.common || {};
       const pos = dev.position || {};
@@ -600,6 +1021,8 @@
       document.getElementById("updTime").textContent = `· ${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
       document.getElementById("connDot").classList.remove("off");
       document.getElementById("connText").textContent = "Подключен";
+
+      renderStats(dev, state.mileageStats);
     }
 
     async function callBackend(action, onSuccess) {
@@ -648,7 +1071,7 @@
     function fetchStatus(manual = false) {
       if (manual) showToast("Обновляем данные...");
       callBackend("status", (res) => {
-        renderUI(res.data);
+        renderUI(res.data, res.mileageStats);
         if (manual) showToast("Данные обновлены");
       });
     }
