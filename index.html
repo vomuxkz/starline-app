@@ -3,22 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>StarLine Control</title>
+  <title>Jetour X70 Plus · StarLine</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
     :root {
-      --bg: #0b0d12;
-      --bg-grad: radial-gradient(circle at 50% 18%, #1c2230 0%, #10131a 48%, #0b0d12 100%);
-      --card: rgba(24, 28, 38, 0.78);
-      --card-hover: rgba(31, 36, 49, 0.9);
-      --card-border: rgba(255, 255, 255, 0.08);
-      --text: #f5f7fa;
-      --muted: #8e96aa;
-      --btn-dark: rgba(34, 39, 52, 0.92);
-      --btn-dark-border: rgba(255, 255, 255, 0.11);
-      --accent-red: #e11d48;
-      --accent-green: #10b981;
-      --accent-amber: #f59e0b;
+      --bg: #07090e;
+      --surface: rgba(18, 22, 32, 0.78);
+      --surface-2: rgba(27, 33, 47, 0.9);
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.15);
+      --text: #f8fafc;
+      --muted: #8a94a8;
+      --emerald: #10b981;
+      --emerald-soft: rgba(16, 185, 129, 0.14);
+      --crimson: #e11d48;
+      --amber: #f59e0b;
     }
 
     * {
@@ -26,73 +25,75 @@
       margin: 0;
       padding: 0;
       -webkit-tap-highlight-color: transparent;
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Segoe UI", Roboto, sans-serif;
     }
 
     body {
-      background: var(--bg-grad);
-      color: var(--text);
       min-height: 100vh;
+      background:
+        radial-gradient(ellipse 80% 45% at 50% 0%, rgba(56, 189, 248, 0.09), transparent 70%),
+        radial-gradient(ellipse 70% 40% at 50% 42%, rgba(225, 29, 72, 0.11), transparent 75%),
+        var(--bg);
+      color: var(--text);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       padding: 16px 18px 24px;
       overflow-x: hidden;
-      user-select: none;
+    }
+
+    body.is-running {
+      background:
+        radial-gradient(ellipse 80% 45% at 50% 0%, rgba(16, 185, 129, 0.14), transparent 70%),
+        radial-gradient(ellipse 75% 45% at 50% 44%, rgba(16, 185, 129, 0.16), transparent 75%),
+        var(--bg);
     }
 
     /* Top bar */
     .top-bar {
       display: flex;
-      justify-content: space-between;
       align-items: center;
+      justify-content: space-between;
       gap: 8px;
-      font-size: 13px;
-      color: var(--muted);
-      z-index: 5;
+      z-index: 4;
     }
 
-    .badge {
+    .pill {
       display: inline-flex;
       align-items: center;
       gap: 7px;
-      background: rgba(255, 255, 255, 0.05);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid var(--card-border);
       padding: 7px 12px;
       border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      font-size: 12.5px;
       font-weight: 500;
       color: var(--text);
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
-    }
-
-    .badge strong {
-      font-weight: 700;
-      letter-spacing: 0.2px;
     }
 
     .dot {
       width: 8px;
       height: 8px;
       border-radius: 50%;
-      background: #34d399;
-      box-shadow: 0 0 10px rgba(52, 211, 153, 0.85);
-      animation: pulseDot 2.4s infinite ease-in-out;
+      background: var(--emerald);
+      box-shadow: 0 0 10px var(--emerald);
+      animation: pulse 2.2s infinite ease-in-out;
     }
 
     .dot.offline {
       background: #f87171;
-      box-shadow: 0 0 10px rgba(248, 113, 113, 0.85);
+      box-shadow: 0 0 10px #f87171;
       animation: none;
     }
 
-    @keyframes pulseDot {
+    @keyframes pulse {
       0%, 100% { transform: scale(1); opacity: 1; }
-      50% { transform: scale(1.25); opacity: 0.7; }
+      50% { transform: scale(1.25); opacity: 0.65; }
     }
 
-    .lock-pill {
+    .guard-pill {
       display: inline-flex;
       align-items: center;
       gap: 6px;
@@ -100,173 +101,186 @@
       border-radius: 999px;
       font-size: 12px;
       font-weight: 600;
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      background: rgba(255, 255, 255, 0.05);
-      backdrop-filter: blur(12px);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      background: var(--emerald-soft);
+      color: #6ee7b7;
       transition: all 0.25s ease;
     }
 
-    .lock-pill.armed {
-      color: #6ee7b7;
-      border-color: rgba(16, 185, 129, 0.28);
-      background: rgba(16, 185, 129, 0.1);
+    .guard-pill.unlocked {
+      border-color: rgba(245, 158, 11, 0.35);
+      background: rgba(245, 158, 11, 0.14);
+      color: #fcd34d;
     }
 
-    .lock-pill.disarmed {
-      color: #fbbf24;
-      border-color: rgba(245, 158, 11, 0.28);
-      background: rgba(245, 158, 11, 0.1);
-    }
-
-    /* Car stage */
-    .car-stage {
+    /* Stage */
+    .stage {
       position: relative;
       display: flex;
       flex-direction: column;
       align-items: center;
-      margin: 10px 0 6px;
+      margin: 8px 0 6px;
     }
 
-    .ambient-ring {
+    .floor-glow {
       position: absolute;
-      top: 12px;
-      width: 270px;
-      height: 170px;
+      bottom: 54px;
+      width: 280px;
+      height: 54px;
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(99, 102, 241, 0.14) 0%, rgba(15, 23, 42, 0) 70%);
-      filter: blur(18px);
-      pointer-events: none;
-      transition: all 0.45s ease;
-    }
-
-    .car-glow {
-      position: absolute;
-      width: 270px;
-      height: 86px;
-      bottom: 42px;
-      background: radial-gradient(ellipse at center, rgba(225, 29, 72, 0.34) 0%, rgba(0, 0, 0, 0) 72%);
-      filter: blur(18px);
+      background: radial-gradient(ellipse at center, rgba(225, 29, 72, 0.42) 0%, transparent 72%);
+      filter: blur(16px);
       transition: all 0.45s ease;
       pointer-events: none;
     }
 
-    .car-glow.running {
-      background: radial-gradient(ellipse at center, rgba(16, 185, 129, 0.45) 0%, rgba(0, 0, 0, 0) 72%);
+    body.is-running .floor-glow {
+      background: radial-gradient(ellipse at center, rgba(16, 185, 129, 0.5) 0%, transparent 72%);
     }
 
-    .headlight-beam {
-      opacity: 0;
-      transition: opacity 0.4s ease;
-      pointer-events: none;
-    }
-
-    .headlight-beam.on {
-      opacity: 0.75;
-    }
-
-    .car-visual {
+    .car-box {
       width: 100%;
-      max-width: 350px;
-      height: 182px;
+      max-width: 360px;
+      height: 178px;
       display: flex;
       align-items: center;
       justify-content: center;
+      position: relative;
       z-index: 2;
-      filter: drop-shadow(0 16px 24px rgba(0, 0, 0, 0.55));
+      filter: drop-shadow(0 18px 26px rgba(0, 0, 0, 0.7));
     }
 
-    .status-block {
-      text-align: center;
+    .beam {
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+
+    body.is-running .beam {
+      opacity: 0.85;
+    }
+
+    .plate-wrap {
       margin-top: 2px;
+      z-index: 3;
+    }
+
+    .kz-plate {
+      display: inline-flex;
+      align-items: stretch;
+      height: 26px;
+      border-radius: 6px;
+      overflow: hidden;
+      background: #f8fafc;
+      color: #0b0d12;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      font-size: 12.5px;
+    }
+
+    .kz-plate .num {
+      display: flex;
+      align-items: center;
+      padding: 0 9px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .kz-plate .flag {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      background: #0093d0;
+      color: #ffdf00;
+      font-size: 8.5px;
+      font-weight: 900;
+      line-height: 1.05;
+      letter-spacing: 0;
+    }
+
+    .status-center {
+      text-align: center;
+      margin-top: 8px;
       z-index: 2;
     }
 
-    .engine-state {
+    .status-title {
       font-size: 17px;
       font-weight: 700;
-      letter-spacing: 0.15px;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 4px 12px;
-      border-radius: 12px;
+      letter-spacing: -0.2px;
     }
 
-    .engine-state.running {
+    body.is-running .status-title {
       color: #6ee7b7;
     }
 
-    .updated-at {
+    .status-sub {
       font-size: 12px;
       color: var(--muted);
       margin-top: 3px;
     }
 
-    /* Metrics grid */
-    .metrics {
+    /* Telemetry cards */
+    .cards {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 10px;
-      margin: 14px 0 16px;
+      margin: 12px 0 14px;
     }
 
-    .metric-card {
-      background: var(--card);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid var(--card-border);
+    .card {
+      background: linear-gradient(180deg, rgba(26, 31, 45, 0.86) 0%, rgba(15, 18, 27, 0.88) 100%);
+      border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 12px 10px;
-      text-align: center;
+      padding: 12px 8px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 5px;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 8px 20px rgba(0, 0, 0, 0.25);
-      transition: transform 0.15s ease, border-color 0.2s ease;
+      gap: 6px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 10px 22px rgba(0, 0, 0, 0.32);
     }
 
-    .metric-icon {
-      width: 26px;
-      height: 26px;
-      border-radius: 8px;
+    .c-ico {
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
       display: flex;
       align-items: center;
       justify-content: center;
-      background: rgba(255, 255, 255, 0.05);
-      color: var(--muted);
     }
 
-    .metric-icon.cabin { color: #38bdf8; background: rgba(56, 189, 248, 0.1); }
-    .metric-icon.engine { color: #fb923c; background: rgba(251, 146, 60, 0.1); }
-    .metric-icon.bat { color: #4ade80; background: rgba(74, 222, 128, 0.1); }
-    .metric-icon.bat.low { color: #f87171; background: rgba(248, 113, 113, 0.14); }
+    .c-ico.cabin { background: rgba(56, 189, 248, 0.13); color: #38bdf8; }
+    .c-ico.eng { background: rgba(251, 146, 60, 0.13); color: #fb923c; }
+    .c-ico.bat { background: rgba(52, 211, 153, 0.13); color: #34d399; }
+    .c-ico.bat.low { background: rgba(248, 113, 113, 0.16); color: #f87171; }
 
-    .metric-val {
+    .c-val {
       font-size: 17px;
       font-weight: 700;
-      color: var(--text);
-      line-height: 1.15;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.1;
     }
 
-    .metric-lbl {
+    .c-lbl {
       font-size: 11px;
       color: var(--muted);
       font-weight: 500;
     }
 
-    /* Controls */
-    .controls {
+    /* Buttons */
+    .actions {
       display: flex;
       flex-direction: column;
-      gap: 11px;
+      gap: 10px;
     }
 
     .btn {
       width: 100%;
       height: 54px;
       border-radius: 16px;
-      border: 1px solid var(--btn-dark-border);
+      border: 1px solid var(--border-strong);
       font-size: 15px;
       font-weight: 600;
       color: #fff;
@@ -287,69 +301,67 @@
       cursor: not-allowed;
     }
 
-    .btn-primary {
-      background: linear-gradient(135deg, #9f1239 0%, #6b1129 100%);
-      border-color: rgba(251, 113, 133, 0.28);
-      box-shadow: 0 10px 24px rgba(159, 18, 57, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    .btn-engine {
+      background: linear-gradient(135deg, #be123c 0%, #7f102c 100%);
+      border-color: rgba(253, 164, 175, 0.28);
+      box-shadow: 0 10px 26px rgba(190, 18, 60, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.18);
     }
 
-    .btn-primary.running {
+    body.is-running .btn-engine {
       background: linear-gradient(135deg, #059669 0%, #065f46 100%);
-      border-color: rgba(52, 211, 153, 0.32);
-      box-shadow: 0 10px 24px rgba(5, 150, 105, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+      border-color: rgba(110, 231, 183, 0.32);
+      box-shadow: 0 10px 26px rgba(5, 150, 105, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.18);
     }
 
-    .btn-secondary {
-      background: linear-gradient(180deg, rgba(40, 46, 62, 0.95) 0%, rgba(27, 31, 42, 0.95) 100%);
-      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.08);
-    }
-
-    .row-2 {
+    .bottom-row {
       display: grid;
       grid-template-columns: 1fr 54px;
       gap: 10px;
     }
 
-    .btn-icon {
+    .btn-guard {
+      background: linear-gradient(180deg, #242a3a 0%, #171b26 100%);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    .btn-refresh {
       width: 54px;
       height: 54px;
       border-radius: 16px;
-      background: linear-gradient(180deg, rgba(40, 46, 62, 0.95) 0%, rgba(27, 31, 42, 0.95) 100%);
-      border: 1px solid var(--btn-dark-border);
+      border: 1px solid var(--border-strong);
+      background: linear-gradient(180deg, #242a3a 0%, #171b26 100%);
       color: var(--text);
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.08);
       transition: transform 0.12s ease;
     }
 
-    .btn-icon:active {
+    .btn-refresh:active {
       transform: scale(0.96);
     }
 
     .spin {
-      animation: spinAnim 0.85s linear infinite;
+      animation: spin 0.85s linear infinite;
     }
 
-    @keyframes spinAnim {
+    @keyframes spin {
       from { transform: rotate(0deg); }
       to { transform: rotate(360deg); }
     }
 
-    /* Toast */
     .toast {
       position: fixed;
       top: 14px;
       left: 50%;
-      transform: translateX(-50%) translateY(-150px);
-      background: rgba(30, 35, 48, 0.95);
+      transform: translateX(-50%) translateY(-140px);
+      background: rgba(24, 29, 42, 0.96);
+      border: 1px solid var(--border-strong);
       backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(255, 255, 255, 0.14);
       color: #fff;
-      padding: 11px 16px;
+      padding: 10px 16px;
       border-radius: 14px;
       font-size: 13px;
       font-weight: 500;
@@ -369,168 +381,179 @@
   <div id="toast" class="toast"></div>
 
   <div class="top-bar">
-    <div class="badge">
+    <div class="pill">
       <span id="connDot" class="dot"></span>
       <span id="carName">Jetour X70 Plus</span>
     </div>
 
-    <div id="lockPill" class="lock-pill armed" title="Статус охраны">
-      <svg id="lockSvg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+    <div id="guardPill" class="guard-pill">
+      <svg id="guardSvg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
         <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
         <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
       </svg>
-      <span id="lockLabel">Охрана</span>
+      <span id="guardText">Охрана</span>
     </div>
 
-    <div class="badge">
-      <span>АКБ</span>
+    <div class="pill">
+      <span style="color: var(--muted);">АКБ</span>
       <strong id="batteryTop">-- V</strong>
     </div>
   </div>
 
-  <div class="car-stage">
-    <div class="ambient-ring"></div>
-    <div id="carGlow" class="car-glow"></div>
-    <div class="car-visual">
-      <svg viewBox="0 0 440 190" width="100%" height="100%" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <div class="stage">
+    <div class="floor-glow"></div>
+    <div class="car-box">
+      <svg viewBox="0 0 460 195" width="100%" height="100%" fill="none" xmlns="http://www.w3.org/2000/svg">
         <defs>
-          <linearGradient id="suvBody" x1="45" y1="45" x2="395" y2="145" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stop-color="#475066"/>
-            <stop offset="48%" stop-color="#252a38"/>
-            <stop offset="100%" stop-color="#13161f"/>
+          <linearGradient id="paintMetal" x1="45" y1="42" x2="410" y2="148" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#5a657d"/>
+            <stop offset="35%" stop-color="#2c3344"/>
+            <stop offset="78%" stop-color="#181c27"/>
+            <stop offset="100%" stop-color="#0f1219"/>
           </linearGradient>
-          <linearGradient id="suvRoof" x1="120" y1="36" x2="285" y2="95" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stop-color="#374151"/>
-            <stop offset="100%" stop-color="#181c26"/>
+          <linearGradient id="paintHighlight" x1="80" y1="84" x2="390" y2="84" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#ffffff" stop-opacity="0.06"/>
+            <stop offset="50%" stop-color="#ffffff" stop-opacity="0.26"/>
+            <stop offset="100%" stop-color="#ffffff" stop-opacity="0.06"/>
           </linearGradient>
-          <linearGradient id="suvGlass" x1="130" y1="46" x2="310" y2="92" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stop-color="#7dd3fc" stop-opacity="0.34"/>
-            <stop offset="55%" stop-color="#1e293b" stop-opacity="0.72"/>
-            <stop offset="100%" stop-color="#090d16" stop-opacity="0.95"/>
+          <linearGradient id="cabinGlass" x1="130" y1="44" x2="335" y2="88" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#93c5fd" stop-opacity="0.32"/>
+            <stop offset="55%" stop-color="#1e293b" stop-opacity="0.78"/>
+            <stop offset="100%" stop-color="#070a10" stop-opacity="0.96"/>
           </linearGradient>
-          <linearGradient id="beamGrad" x1="382" y1="104" x2="438" y2="122" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stop-color="#a7f3d0" stop-opacity="0.55"/>
-            <stop offset="100%" stop-color="#a7f3d0" stop-opacity="0"/>
+          <linearGradient id="beamCone" x1="396" y1="104" x2="456" y2="122" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#6ee7b7" stop-opacity="0.55"/>
+            <stop offset="100%" stop-color="#6ee7b7" stop-opacity="0"/>
           </linearGradient>
-          <radialGradient id="rimGrad" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stop-color="#334155"/>
-            <stop offset="65%" stop-color="#111827"/>
-            <stop offset="100%" stop-color="#090c12"/>
+          <radialGradient id="alloyDisc" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#475569"/>
+            <stop offset="55%" stop-color="#1e293b"/>
+            <stop offset="100%" stop-color="#0b0e14"/>
           </radialGradient>
         </defs>
 
-        <!-- Headlight beam -->
-        <polygon id="headlightBeam" class="headlight-beam" points="382,100 438,88 438,132 380,112" fill="url(#beamGrad)"/>
+        <!-- Headlight beam when running -->
+        <polygon class="beam" points="396,98 456,82 456,134 394,112" fill="url(#beamCone)"/>
 
-        <!-- Shadow under SUV -->
-        <ellipse cx="220" cy="162" rx="185" ry="13" fill="rgba(0, 0, 0, 0.72)"/>
+        <!-- Ground shadow -->
+        <ellipse cx="230" cy="168" rx="194" ry="13" fill="rgba(0,0,0,0.78)"/>
 
         <!-- Roof rails -->
-        <path d="M138 41 L248 39" stroke="rgba(226, 232, 240, 0.28)" stroke-width="3" stroke-linecap="round"/>
+        <path d="M138 39 C175 35, 225 35, 265 39" stroke="rgba(226,232,240,0.35)" stroke-width="3.2" stroke-linecap="round"/>
 
-        <!-- Main SUV body -->
-        <path d="M42 124 C40 104, 50 92, 74 87 L122 50 C142 38, 178 36, 242 38 C284 40, 318 54, 354 84 C380 88, 396 98, 396 118 L394 134 C394 141, 388 145, 378 145 L354 145 C354 120, 334 102, 310 102 C286 102, 266 120, 266 145 L154 145 C154 120, 134 102, 110 102 C86 102, 66 120, 66 145 L50 145 C44 145, 42 138, 42 124 Z" fill="url(#suvBody)" stroke="rgba(255, 255, 255, 0.22)" stroke-width="1.5"/>
+        <!-- SUV body silhouette (Jetour X70 Plus proportions) -->
+        <path d="M40 126 C38 105, 48 92, 74 86 L124 48 C146 35, 184 34, 256 37 C298 39, 332 54, 368 84 C396 89, 412 99, 412 120 L410 137 C410 144, 404 148, 393 148 L368 148 C368 122, 347 103, 321 103 C295 103, 274 122, 274 148 L154 148 C154 122, 133 103, 107 103 C81 103, 60 122, 60 148 L48 148 C42 148, 40 141, 40 126 Z" fill="url(#paintMetal)" stroke="rgba(255,255,255,0.24)" stroke-width="1.5"/>
 
-        <!-- Upper highlight & beltline -->
-        <path d="M74 88 L368 88" stroke="rgba(255, 255, 255, 0.14)" stroke-width="1.2"/>
-        <path d="M126 52 L176 44 L240 45 C276 47, 306 60, 334 83 L112 83 Z" fill="url(#suvGlass)" stroke="rgba(255, 255, 255, 0.16)" stroke-width="1.2"/>
+        <!-- Lower cladding & side skirt -->
+        <path d="M62 142 L152 142 M276 142 L366 142 M154 134 L274 134" stroke="rgba(15,23,42,0.9)" stroke-width="6" stroke-linecap="round"/>
 
-        <!-- Window pillar -->
-        <line x1="214" y1="45" x2="214" y2="83" stroke="rgba(15, 23, 42, 0.85)" stroke-width="4"/>
+        <!-- Beltline highlight -->
+        <path d="M74 87 L384 87" stroke="url(#paintHighlight)" stroke-width="1.4"/>
+
+        <!-- Greenhouse / Windows -->
+        <path d="M128 50 L180 42 L252 43 C288 45, 318 58, 348 83 L112 83 Z" fill="url(#cabinGlass)" stroke="rgba(255,255,255,0.18)" stroke-width="1.2"/>
+        <line x1="216" y1="43" x2="216" y2="83" stroke="rgba(10,14,23,0.9)" stroke-width="4.5"/>
+        <line x1="282" y1="45" x2="294" y2="83" stroke="rgba(10,14,23,0.85)" stroke-width="3.5"/>
 
         <!-- Door handles -->
-        <rect x="164" y="95" width="18" height="4" rx="2" fill="rgba(255,255,255,0.28)"/>
-        <rect x="232" y="95" width="18" height="4" rx="2" fill="rgba(255,255,255,0.28)"/>
+        <rect x="166" y="96" width="20" height="4" rx="2" fill="rgba(248,250,252,0.35)"/>
+        <rect x="236" y="96" width="20" height="4" rx="2" fill="rgba(248,250,252,0.35)"/>
 
-        <!-- Rear light -->
-        <path d="M45 94 L68 92 L66 103 L44 104 Z" fill="#ef4444"/>
-        <path d="M45 94 L68 92 L67 96 L45 97 Z" fill="#fca5a5" opacity="0.6"/>
+        <!-- Taillight -->
+        <path d="M43 94 L68 92 L66 104 L42 105 Z" fill="#ef4444"/>
+        <path d="M44 95 L67 93 L66 97 L43 98 Z" fill="#fecaca" opacity="0.65"/>
 
-        <!-- Front headlight -->
-        <path id="headlight" d="M362 96 L390 100 L384 109 L358 104 Z" fill="#e2e8f0"/>
+        <!-- Headlight -->
+        <path id="headlightPath" d="M374 96 L405 101 L398 111 L370 105 Z" fill="#e2e8f0"/>
 
-        <!-- Front wheel -->
+        <!-- Front Wheel -->
         <g>
-          <circle cx="110" cy="145" r="30" fill="#0b0d12" stroke="#2d3548" stroke-width="4"/>
-          <circle cx="110" cy="145" r="19" fill="url(#rimGrad)" stroke="#64748b" stroke-width="1.5"/>
-          <circle cx="110" cy="145" r="7" fill="#1e293b" stroke="#94a3b8" stroke-width="1.2"/>
-          <line x1="110" y1="128" x2="110" y2="162" stroke="#475569" stroke-width="1.5"/>
-          <line x1="93" y1="145" x2="127" y2="145" stroke="#475569" stroke-width="1.5"/>
+          <circle cx="107" cy="148" r="31" fill="#090b10" stroke="#283042" stroke-width="4.5"/>
+          <circle cx="107" cy="148" r="20" fill="url(#alloyDisc)" stroke="#94a3b8" stroke-width="1.4"/>
+          <circle cx="107" cy="148" r="7.5" fill="#1e293b" stroke="#cbd5e1" stroke-width="1.2"/>
+          <path d="M107 130 L107 166 M91 139 L123 157 M123 139 L91 157" stroke="#64748b" stroke-width="1.5" stroke-linecap="round"/>
         </g>
 
-        <!-- Rear wheel -->
+        <!-- Rear Wheel -->
         <g>
-          <circle cx="310" cy="145" r="30" fill="#0b0d12" stroke="#2d3548" stroke-width="4"/>
-          <circle cx="310" cy="145" r="19" fill="url(#rimGrad)" stroke="#64748b" stroke-width="1.5"/>
-          <circle cx="310" cy="145" r="7" fill="#1e293b" stroke="#94a3b8" stroke-width="1.2"/>
-          <line x1="310" y1="128" x2="310" y2="162" stroke="#475569" stroke-width="1.5"/>
-          <line x1="293" y1="145" x2="327" y2="145" stroke="#475569" stroke-width="1.5"/>
+          <circle cx="321" cy="148" r="31" fill="#090b10" stroke="#283042" stroke-width="4.5"/>
+          <circle cx="321" cy="148" r="20" fill="url(#alloyDisc)" stroke="#94a3b8" stroke-width="1.4"/>
+          <circle cx="321" cy="148" r="7.5" fill="#1e293b" stroke="#cbd5e1" stroke-width="1.2"/>
+          <path d="M321 130 L321 166 M305 139 L337 157 M337 139 L305 157" stroke="#64748b" stroke-width="1.5" stroke-linecap="round"/>
         </g>
       </svg>
     </div>
 
-    <div class="status-block">
-      <div id="engineStateWrap" class="engine-state">
-        <span id="engineText">Двигатель остановлен</span>
+    <div class="plate-wrap">
+      <div class="kz-plate" aria-label="Госномер 820ARJ01">
+        <span class="num">820ARJ01</span>
+        <span class="flag">
+          <span>KZ</span>
+          <span style="font-size: 7px; letter-spacing: 0;">01</span>
+        </span>
       </div>
-      <div class="updated-at" id="updatedText">Ожидание данных...</div>
+    </div>
+
+    <div class="status-center">
+      <div id="engineTitle" class="status-title">Двигатель остановлен</div>
+      <div id="updatedSub" class="status-sub">Ожидание данных...</div>
     </div>
   </div>
 
-  <div class="metrics">
-    <div class="metric-card">
-      <div class="metric-icon cabin">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+  <div class="cards">
+    <div class="card">
+      <div class="c-ico cabin">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
           <path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"></path>
         </svg>
       </div>
-      <div class="metric-val" id="tempCabin">--°</div>
-      <div class="metric-lbl">Салон</div>
+      <div id="tempCabin" class="c-val">--°</div>
+      <div class="c-lbl">Салон</div>
     </div>
 
-    <div class="metric-card">
-      <div class="metric-icon engine">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+    <div class="card">
+      <div class="c-ico eng">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
           <circle cx="12" cy="12" r="3"></circle>
           <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
         </svg>
       </div>
-      <div class="metric-val" id="tempEngine">--°</div>
-      <div class="metric-lbl">Двигатель</div>
+      <div id="tempEngine" class="c-val">--°</div>
+      <div class="c-lbl">Двигатель</div>
     </div>
 
-    <div class="metric-card">
-      <div id="batIcon" class="metric-icon bat">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+    <div class="card">
+      <div id="batIcon" class="c-ico bat">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
           <rect x="1" y="6" width="18" height="12" rx="2" ry="2"></rect>
           <line x1="23" y1="13" x2="23" y2="11"></line>
         </svg>
       </div>
-      <div class="metric-val" id="batteryVal">-- V</div>
-      <div class="metric-lbl">Аккумулятор</div>
+      <div id="batteryVal" class="c-val">-- V</div>
+      <div class="c-lbl">Аккумулятор</div>
     </div>
   </div>
 
-  <div class="controls">
-    <button id="btnEngine" class="btn btn-primary" onclick="confirmAndSend('engine')">
-      <svg id="btnEngineIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+  <div class="actions">
+    <button id="btnEngine" class="btn btn-engine" onclick="confirmAndSend('engine')">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
         <path d="M18.36 6.64a9 9 0 1 1-12.73 0"></path>
         <line x1="12" y1="2" x2="12" y2="12"></line>
       </svg>
       <span id="btnEngineLabel">Запустить</span>
     </button>
 
-    <div class="row-2">
-      <button id="btnArm" class="btn btn-secondary" onclick="confirmAndSend('security')">
-        <svg id="btnArmIcon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+    <div class="bottom-row">
+      <button id="btnGuard" class="btn btn-guard" onclick="confirmAndSend('security')">
+        <svg id="btnGuardIcon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
           <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
           <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
         </svg>
-        <span id="btnArmLabel">Снять с охраны</span>
+        <span id="btnGuardLabel">Снять с охраны</span>
       </button>
 
-      <button id="btnRefresh" class="btn-icon" onclick="fetchStatus(true)" title="Обновить данные">
-        <svg id="refreshIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+      <button id="btnRefresh" class="btn-refresh" onclick="fetchStatus(true)" title="Обновить">
+        <svg id="refreshSvg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
           <polyline points="23 4 23 10 17 10"></polyline>
           <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
         </svg>
@@ -545,17 +568,13 @@
     if (tg) {
       tg.ready();
       tg.expand();
-      if (tg.setHeaderColor) tg.setHeaderColor("#0b0d12");
-      if (tg.setBackgroundColor) tg.setBackgroundColor("#0b0d12");
+      if (tg.setHeaderColor) tg.setHeaderColor("#07090e");
+      if (tg.setBackgroundColor) tg.setBackgroundColor("#07090e");
     }
 
-    let state = {
-      armed: true,
-      ign: false,
-      busy: false
-    };
-
+    let state = { armed: true, ign: false, busy: false };
     let toastTimer = null;
+
     function showToast(msg) {
       const el = document.getElementById("toast");
       el.textContent = msg;
@@ -567,27 +586,23 @@
     function setBusy(isBusy) {
       state.busy = isBusy;
       document.getElementById("btnEngine").disabled = isBusy;
-      document.getElementById("btnArm").disabled = isBusy;
-      const refreshIcon = document.getElementById("refreshIcon");
-      if (isBusy) {
-        refreshIcon.classList.add("spin");
-      } else {
-        refreshIcon.classList.remove("spin");
-      }
+      document.getElementById("btnGuard").disabled = isBusy;
+      const ico = document.getElementById("refreshSvg");
+      ico.classList.toggle("spin", isBusy);
     }
 
-    function formatTemp(val) {
+    function fmtTemp(val) {
       if (val === undefined || val === null || val === "") return "--°";
-      const num = Number(val);
-      if (Number.isNaN(num)) return "--°";
-      return `${num > 0 ? "+" : ""}${num}°`;
+      const n = Number(val);
+      if (Number.isNaN(n)) return "--°";
+      return `${n > 0 ? "+" : ""}${n}°`;
     }
 
-    function formatBattery(val) {
+    function fmtBat(val) {
       if (val === undefined || val === null || val === "") return "-- V";
-      const num = Number(val);
-      if (Number.isNaN(num)) return "-- V";
-      return `${num.toFixed(1)} V`;
+      const n = Number(val);
+      if (Number.isNaN(n)) return "-- V";
+      return `${n.toFixed(1)} V`;
     }
 
     function renderUI(raw) {
@@ -602,79 +617,53 @@
       const isArmed = st.arm !== undefined ? Boolean(st.arm) : state.armed;
       const isRunning = Boolean(st.ign || st.run || st.webasto || st.rstart);
 
-      const cabinTemp = common.ctemp !== undefined && common.ctemp !== null ? common.ctemp : dev.ctemp;
-      const engineTemp = common.etemp !== undefined && common.etemp !== null ? common.etemp : dev.etemp;
-      const batteryRaw = dev.battery !== undefined && dev.battery !== null ? dev.battery : common.battery;
+      const cabinRaw = common.ctemp !== undefined && common.ctemp !== null ? common.ctemp : dev.ctemp;
+      const engineRaw = common.etemp !== undefined && common.etemp !== null ? common.etemp : dev.etemp;
+      const batRaw = dev.battery !== undefined && dev.battery !== null ? dev.battery : common.battery;
 
-      const cabin = formatTemp(cabinTemp);
-      const engineT = formatTemp(engineTemp);
-      const bat = formatBattery(batteryRaw);
-
+      const batStr = fmtBat(batRaw);
       state.armed = isArmed;
       state.ign = isRunning;
 
-      document.getElementById("tempCabin").textContent = cabin;
-      document.getElementById("tempEngine").textContent = engineT;
-      document.getElementById("batteryVal").textContent = bat;
-      document.getElementById("batteryTop").textContent = bat;
+      document.getElementById("tempCabin").textContent = fmtTemp(cabinRaw);
+      document.getElementById("tempEngine").textContent = fmtTemp(engineRaw);
+      document.getElementById("batteryVal").textContent = batStr;
+      document.getElementById("batteryTop").textContent = batStr;
 
-      const batNum = Number(batteryRaw);
-      const batIcon = document.getElementById("batIcon");
-      if (!Number.isNaN(batNum) && batNum > 0 && batNum < 12.1) {
-        batIcon.classList.add("low");
-      } else {
-        batIcon.classList.remove("low");
-      }
+      const batNum = Number(batRaw);
+      document.getElementById("batIcon").classList.toggle("low", !Number.isNaN(batNum) && batNum > 0 && batNum < 12.1);
 
-      const engineText = document.getElementById("engineText");
-      const engineStateWrap = document.getElementById("engineStateWrap");
-      const btnEngine = document.getElementById("btnEngine");
-      const btnEngineLabel = document.getElementById("btnEngineLabel");
-      const carGlow = document.getElementById("carGlow");
-      const headlight = document.getElementById("headlight");
-      const headlightBeam = document.getElementById("headlightBeam");
+      document.body.classList.toggle("is-running", isRunning);
+      document.getElementById("engineTitle").textContent = isRunning ? "Двигатель запущен" : "Двигатель остановлен";
+      document.getElementById("btnEngineLabel").textContent = isRunning ? "Остановить двигатель" : "Запустить";
+      document.getElementById("headlightPath").setAttribute("fill", isRunning ? "#6ee7b7" : "#e2e8f0");
 
-      if (isRunning) {
-        engineText.textContent = "Двигатель запущен";
-        engineStateWrap.classList.add("running");
-        btnEngine.classList.add("running");
-        btnEngineLabel.textContent = "Остановить двигатель";
-        carGlow.classList.add("running");
-        headlight.setAttribute("fill", "#6ee7b7");
-        headlightBeam.classList.add("on");
-      } else {
-        engineText.textContent = "Двигатель остановлен";
-        engineStateWrap.classList.remove("running");
-        btnEngine.classList.remove("running");
-        btnEngineLabel.textContent = "Запустить";
-        carGlow.classList.remove("running");
-        headlight.setAttribute("fill", "#e2e8f0");
-        headlightBeam.classList.remove("on");
-      }
-
-      const btnArmLabel = document.getElementById("btnArmLabel");
-      const lockSvg = document.getElementById("lockSvg");
-      const lockPill = document.getElementById("lockPill");
-      const lockLabel = document.getElementById("lockLabel");
+      const guardPill = document.getElementById("guardPill");
+      const guardText = document.getElementById("guardText");
+      const guardSvg = document.getElementById("guardSvg");
+      const btnGuardLabel = document.getElementById("btnGuardLabel");
+      const btnGuardIcon = document.getElementById("btnGuardIcon");
 
       if (isArmed) {
-        btnArmLabel.textContent = "Снять с охраны";
-        lockPill.classList.remove("disarmed");
-        lockPill.classList.add("armed");
-        lockLabel.textContent = "Охрана";
-        lockSvg.innerHTML = '<rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path>';
+        guardPill.classList.remove("unlocked");
+        guardText.textContent = "Охрана";
+        btnGuardLabel.textContent = "Снять с охраны";
+        const lockPath = '<rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path>';
+        guardSvg.innerHTML = lockPath;
+        btnGuardIcon.innerHTML = lockPath;
       } else {
-        btnArmLabel.textContent = "Поставить на охрану";
-        lockPill.classList.remove("armed");
-        lockPill.classList.add("disarmed");
-        lockLabel.textContent = "Снято";
-        lockSvg.innerHTML = '<rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 9.9-1"></path>';
+        guardPill.classList.add("unlocked");
+        guardText.textContent = "Снято";
+        btnGuardLabel.textContent = "Поставить на охрану";
+        const unlockPath = '<rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 9.9-1"></path>';
+        guardSvg.innerHTML = unlockPath;
+        btnGuardIcon.innerHTML = unlockPath;
       }
 
       const now = new Date();
       const hh = String(now.getHours()).padStart(2, "0");
       const mm = String(now.getMinutes()).padStart(2, "0");
-      document.getElementById("updatedText").textContent = `Обновлено в ${hh}:${mm}`;
+      document.getElementById("updatedSub").textContent = `Обновлено в ${hh}:${mm}`;
       document.getElementById("connDot").classList.remove("offline");
     }
 
@@ -713,9 +702,7 @@
       if (manual) showToast("Обновляем данные...");
       callBackend("status", (res) => {
         renderUI(res.data);
-        if (manual) {
-          showToast("Данные обновлены");
-        }
+        if (manual) showToast("Данные обновлены");
       });
     }
 
@@ -745,8 +732,8 @@
       };
 
       if (tg && tg.showConfirm) {
-        tg.showConfirm(question, (confirmed) => {
-          if (confirmed) execute();
+        tg.showConfirm(question, (ok) => {
+          if (ok) execute();
         });
       } else if (confirm(question)) {
         execute();
