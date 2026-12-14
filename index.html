@@ -19,9 +19,9 @@
       --muted: #94a3b8;
       --red-1: #e11d48;
       --red-2: #881337;
+      --red-soft: rgba(225, 29, 72, 0.24);
+      --red-border: rgba(251, 113, 133, 0.45);
       --green: #22c55e;
-      --blue-1: #1d4ed8;
-      --blue-2: #1e3a8a;
     }
 
     * {
@@ -216,7 +216,7 @@
 
     .tile.active-red {
       background: linear-gradient(145deg, var(--red-1) 0%, var(--red-2) 100%);
-      border-color: rgba(251, 113, 133, 0.45);
+      border-color: var(--red-border);
       box-shadow: 0 10px 24px rgba(225, 29, 72, 0.35);
       font-weight: 600;
     }
@@ -307,18 +307,19 @@
       margin-bottom: 4px;
     }
 
-    /* ВКЛАДКА КЛИМАТ С ФОТО САЛОНА */
+    /* ВКЛАДКА КЛИМАТ — ЕДИНЫЙ СТИЛЬ + РУБИНОВЫЙ АКЦЕНТ */
     .climate-stage {
       position: relative;
       border-radius: 20px;
       overflow: hidden;
       border: 1px solid var(--line);
-      background: linear-gradient(180deg, rgba(15, 23, 42, 0.92), rgba(9, 11, 16, 0.96));
+      background: #0d1017;
       padding: 14px;
       display: flex;
       flex-direction: column;
+      justify-content: space-between;
       gap: 14px;
-      min-height: 460px;
+      min-height: 500px;
     }
 
     .salon-bg-img {
@@ -327,8 +328,8 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center 22%;
-      opacity: 0.34;
+      object-position: center 24%;
+      opacity: 0.62;
       z-index: 0;
       pointer-events: none;
     }
@@ -337,9 +338,23 @@
       display: none;
     }
 
+    .salon-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(9, 11, 16, 0.78) 0%,
+        rgba(9, 11, 16, 0.24) 42%,
+        rgba(9, 11, 16, 0.56) 72%,
+        rgba(9, 11, 16, 0.94) 100%
+      );
+      z-index: 1;
+      pointer-events: none;
+    }
+
     .climate-layer {
       position: relative;
-      z-index: 1;
+      z-index: 2;
       display: flex;
       flex-direction: column;
       gap: 12px;
@@ -348,44 +363,46 @@
     .temp-pills {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
+      gap: 9px;
     }
 
     .temp-pill {
-      background: rgba(15, 23, 42, 0.84);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      backdrop-filter: blur(10px);
+      background: rgba(16, 20, 30, 0.76);
+      border: 1px solid var(--line);
+      backdrop-filter: blur(12px);
       border-radius: 14px;
       padding: 10px 12px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 13px;
+      font-size: 12.5px;
+      color: #cbd5e1;
     }
 
     .temp-pill strong {
       font-size: 15px;
+      color: var(--text);
     }
 
     .comfort-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-      margin-top: 26px;
+      gap: 9px;
+      margin-top: 86px;
     }
 
     .comfort-btn {
       position: relative;
       border-radius: 16px;
-      padding: 14px 12px;
-      background: rgba(15, 23, 42, 0.82);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      backdrop-filter: blur(10px);
+      padding: 11px 12px;
+      background: rgba(16, 20, 30, 0.72);
+      border: 1px solid var(--line);
+      backdrop-filter: blur(12px);
       color: var(--text);
       display: flex;
       flex-direction: column;
       align-items: flex-start;
-      gap: 8px;
+      gap: 6px;
       cursor: pointer;
       text-align: left;
       transition: transform 0.12s ease, background 0.2s ease, border-color 0.2s ease;
@@ -396,9 +413,9 @@
     }
 
     .comfort-btn.on {
-      background: linear-gradient(145deg, rgba(29, 78, 216, 0.9), rgba(30, 58, 138, 0.92));
-      border-color: rgba(147, 197, 253, 0.55);
-      box-shadow: 0 8px 20px rgba(29, 78, 216, 0.35);
+      background: linear-gradient(145deg, rgba(225, 29, 72, 0.88) 0%, rgba(136, 19, 55, 0.92) 100%);
+      border-color: var(--red-border);
+      box-shadow: 0 8px 22px rgba(225, 29, 72, 0.34);
     }
 
     .comfort-top {
@@ -409,74 +426,75 @@
     }
 
     .led-dot {
-      width: 9px;
-      height: 9px;
+      width: 8px;
+      height: 8px;
       border-radius: 50%;
       background: rgba(148, 163, 184, 0.45);
     }
 
     .comfort-btn.on .led-dot {
-      background: #4ade80;
-      box-shadow: 0 0 10px #4ade80;
+      background: #fda4af;
+      box-shadow: 0 0 10px #fda4af;
     }
 
     .comfort-title {
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 600;
     }
 
     .comfort-state {
-      font-size: 11.5px;
+      font-size: 11px;
       color: var(--muted);
     }
 
     .comfort-btn.on .comfort-state {
-      color: #dbeafe;
+      color: #ffe4e6;
     }
 
     .thermo-card {
-      margin-top: 8px;
-      background: rgba(15, 23, 42, 0.88);
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(16, 20, 30, 0.8);
+      border: 1px solid var(--line);
       backdrop-filter: blur(12px);
-      border-radius: 18px;
-      padding: 14px;
+      border-radius: 16px;
+      padding: 12px 14px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 10px;
     }
 
     .thermo-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 600;
+      color: #e2e8f0;
     }
 
     .switch-btn {
-      width: 48px;
-      height: 28px;
+      width: 46px;
+      height: 26px;
       border-radius: 999px;
-      border: none;
-      background: #334155;
+      border: 1px solid var(--line);
+      background: rgba(30, 36, 51, 0.95);
       position: relative;
       cursor: pointer;
-      transition: background 0.2s ease;
+      transition: background 0.2s ease, border-color 0.2s ease;
     }
 
     .switch-btn.on {
-      background: #22c55e;
+      background: linear-gradient(145deg, var(--red-1) 0%, var(--red-2) 100%);
+      border-color: var(--red-border);
     }
 
     .switch-knob {
-      width: 22px;
-      height: 22px;
+      width: 20px;
+      height: 20px;
       border-radius: 50%;
       background: #fff;
       position: absolute;
-      top: 3px;
-      left: 3px;
+      top: 2px;
+      left: 2px;
       transition: transform 0.2s ease;
     }
 
@@ -486,18 +504,18 @@
 
     .thermo-controls {
       display: grid;
-      grid-template-columns: 56px 1fr 56px;
+      grid-template-columns: 52px 1fr 52px;
       align-items: center;
       gap: 10px;
     }
 
     .step-btn {
-      height: 46px;
-      border-radius: 14px;
+      height: 42px;
+      border-radius: 13px;
       border: 1px solid var(--line);
-      background: rgba(30, 41, 59, 0.9);
+      background: rgba(27, 32, 45, 0.92);
       color: var(--text);
-      font-size: 22px;
+      font-size: 20px;
       font-weight: 600;
       cursor: pointer;
     }
@@ -508,27 +526,28 @@
 
     .target-display {
       text-align: center;
-      font-size: 26px;
+      font-size: 24px;
       font-weight: 800;
+      letter-spacing: -0.4px;
     }
 
     .comfort-main-btn {
       width: 100%;
-      padding: 14px 16px;
-      border-radius: 15px;
-      border: none;
-      font-size: 13.5px;
+      padding: 13px 16px;
+      border-radius: 16px;
+      border: 1px solid var(--red-border);
+      font-size: 13px;
       font-weight: 700;
-      letter-spacing: 0.3px;
+      letter-spacing: 0.2px;
       color: #fff;
       cursor: pointer;
-      background: linear-gradient(145deg, #2563eb 0%, #1d4ed8 100%);
-      box-shadow: 0 10px 22px rgba(37, 99, 235, 0.35);
+      background: linear-gradient(145deg, var(--red-1) 0%, var(--red-2) 100%);
+      box-shadow: 0 10px 24px rgba(225, 29, 72, 0.35);
     }
 
     .comfort-main-btn.stop-mode {
-      background: linear-gradient(145deg, #e11d48 0%, #9f1239 100%);
-      box-shadow: 0 10px 22px rgba(225, 29, 72, 0.35);
+      background: linear-gradient(145deg, #be123c 0%, #4c0519 100%);
+      border-color: rgba(253, 164, 175, 0.45);
     }
 
     .seg-bar {
@@ -881,7 +900,7 @@
   <!-- ВКЛАДКА 2: КЛИМАТ -->
   <div id="page-climate" class="tab-page">
     <div class="page-title">Умный комфорт</div>
-    <div class="page-sub">Салон Jetour X70 Plus · параметры обогрева и автозапуска</div>
+    <div class="page-sub">Jetour X70 Plus · параметры обогрева и автозапуска</div>
 
     <div class="climate-stage">
       <img
@@ -891,6 +910,7 @@
         alt="Салон Jetour X70 Plus"
         onerror="this.classList.add('missing')"
       />
+      <div class="salon-scrim"></div>
 
       <div class="climate-layer">
         <div class="temp-pills">
@@ -907,7 +927,7 @@
         <div class="comfort-grid">
           <button id="btn-wheel" class="comfort-btn on" onclick="toggleZone('wheel')">
             <div class="comfort-top">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <circle cx="12" cy="12" r="9"></circle>
                 <circle cx="12" cy="12" r="2"></circle>
                 <line x1="12" y1="14" x2="12" y2="21"></line>
@@ -922,7 +942,7 @@
 
           <button id="btn-windshield" class="comfort-btn on" onclick="toggleZone('windshield')">
             <div class="comfort-top">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <path d="M4 17l3-9h10l3 9"></path>
                 <path d="M8 12h8"></path>
                 <path d="M9 20h6"></path>
@@ -935,7 +955,7 @@
 
           <button id="btn-seat" class="comfort-btn on" onclick="toggleZone('seat')">
             <div class="comfort-top">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <path d="M7 5v8l7 2v5"></path>
                 <path d="M5 13h9l3 7"></path>
               </svg>
@@ -947,7 +967,7 @@
 
           <button id="btn-hvac" class="comfort-btn" onclick="toggleZone('hvac')">
             <div class="comfort-top">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"></path>
               </svg>
               <span class="led-dot"></span>
