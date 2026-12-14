@@ -312,7 +312,6 @@
       display: block;
     }
 
-    /* Виджет ёмкости с бензином */
     .fuel-tank-card {
       background: var(--panel);
       border: 1px solid var(--line);
@@ -1115,7 +1114,7 @@
         <div>
           <div class="stat-k">Топливо в баке (57 л)</div>
           <div class="stat-v fuel-liters-sync" style="margin-top: 2px;">—</div>
-          <div class="info-sub fuel-zone-sync" style="margin-top: 3px;">Ожидание телеметрии</div>
+          <div class="info-sub fuel-range-sync" style="margin-top: 3px;"></div>
         </div>
       </div>
 
@@ -1405,7 +1404,7 @@
       <div>
         <div class="stat-k">Остаток топлива в баке (57 л)</div>
         <div id="stFuelTank" class="stat-v fuel-liters-sync">—</div>
-        <div class="info-sub fuel-zone-sync" style="margin-top: 4px;">Ожидание телеметрии</div>
+        <div class="info-sub fuel-range-sync" style="margin-top: 4px;"></div>
       </div>
     </div>
 
@@ -1417,7 +1416,7 @@
     <div class="kv-card">
       <div class="kv-label" style="font-weight: 600; color: var(--text);">История по периодам</div>
       <div id="mileageHistoryList" style="display: flex; flex-direction: column; gap: 8px; font-size: 12.5px;">
-        <span style="color: var(--muted);">Данные появятся после обновления статуса</span>
+        <span style="color: var(--muted);">Пока нет зафиксированных поездок</span>
       </div>
     </div>
 
@@ -1766,12 +1765,12 @@
 
     function getFuelPalette_(pct) {
       if (pct < 15) {
-        return { color: "#ef4444", textColor: "#f87171", label: "Критически мало · <15%" };
+        return { color: "#ef4444", textColor: "#f87171" };
       }
       if (pct <= 30) {
-        return { color: "#eab308", textColor: "#facc15", label: "Скоро заправка · 15–30%" };
+        return { color: "#eab308", textColor: "#facc15" };
       }
-      return { color: "#22c55e", textColor: "#4ade80", label: "Норма · >30%" };
+      return { color: "#22c55e", textColor: "#4ade80" };
     }
 
     function renderFuelVessel(pct, lit) {
@@ -1779,15 +1778,15 @@
       const waveGroups = document.querySelectorAll(".fuel-wave-group-sync");
       const waveFills = document.querySelectorAll(".fuel-wave-fill");
       const litersEls = document.querySelectorAll(".fuel-liters-sync");
-      const zoneEls = document.querySelectorAll(".fuel-zone-sync");
+      const rangeEls = document.querySelectorAll(".fuel-range-sync");
 
       if (pct === null || Number.isNaN(pct)) {
         pctEls.forEach((el) => { el.textContent = "—"; });
-        litersEls.forEach((el) => { el.textContent = "Нет в телеметрии"; });
-        zoneEls.forEach((el) => {
-          el.textContent = "Нет данных о баке";
-          el.style.color = "var(--muted)";
+        litersEls.forEach((el) => {
+          el.textContent = "Нет в телеметрии";
+          el.style.color = "var(--text)";
         });
+        rangeEls.forEach((el) => { el.textContent = ""; });
         return;
       }
 
@@ -1795,15 +1794,18 @@
       const translateY = Math.round(112 - (clamped / 100) * 108);
       const pal = getFuelPalette_(clamped);
       const litersText = lit !== null ? `~${lit.toFixed(1)} л · ${Math.round(clamped)}%` : `${Math.round(clamped)}%`;
+      const cons = getConsumption();
+      const estKm = lit !== null && cons > 0 ? Math.round((lit / cons) * 100) : null;
+      const rangeText = estKm !== null ? `Запас хода: ~${estKm} км` : "";
 
       waveGroups.forEach((g) => { g.style.transform = `translateY(${translateY}px)`; });
       waveFills.forEach((w) => { w.setAttribute("fill", pal.color); });
       pctEls.forEach((el) => { el.textContent = `${Math.round(clamped)}%`; });
-      litersEls.forEach((el) => { el.textContent = litersText; });
-      zoneEls.forEach((el) => {
-        el.textContent = pal.label;
+      litersEls.forEach((el) => {
+        el.textContent = litersText;
         el.style.color = pal.textColor;
       });
+      rangeEls.forEach((el) => { el.textContent = rangeText; });
     }
 
     function fmtFuelTank(ft) {
