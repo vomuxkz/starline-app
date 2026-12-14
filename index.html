@@ -20,6 +20,8 @@
       --red-1: #e11d48;
       --red-2: #881337;
       --green: #22c55e;
+      --blue-1: #1d4ed8;
+      --blue-2: #1e3a8a;
     }
 
     * {
@@ -34,7 +36,7 @@
       background: var(--bg);
       color: var(--text);
       min-height: 100vh;
-      padding-bottom: 82px;
+      padding-bottom: 84px;
       overflow-x: hidden;
     }
 
@@ -42,10 +44,33 @@
       position: relative;
       width: 100%;
       padding: 16px 18px 18px;
+      overflow: hidden;
       background:
         linear-gradient(180deg, rgba(9, 11, 16, 0.72) 0%, rgba(9, 11, 16, 0.14) 45%, rgba(9, 11, 16, 0.97) 100%),
-        url("./jetour.png") center 55% / cover no-repeat,
-        radial-gradient(circle at 50% 35%, #273043 0%, #090b10 75%);
+        radial-gradient(circle at 50% 45%, #242d3f 0%, #090b10 75%);
+    }
+
+    .hero-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 55%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .hero-img.missing {
+      display: none;
+    }
+
+    .hero-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(9, 11, 16, 0.74) 0%, rgba(9, 11, 16, 0.14) 46%, rgba(9, 11, 16, 0.97) 100%);
+      z-index: 1;
+      pointer-events: none;
     }
 
     .header-row {
@@ -282,10 +307,234 @@
       margin-bottom: 4px;
     }
 
+    /* ВКЛАДКА КЛИМАТ С ФОТО САЛОНА */
+    .climate-stage {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: linear-gradient(180deg, rgba(15, 23, 42, 0.92), rgba(9, 11, 16, 0.96));
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-height: 460px;
+    }
+
+    .salon-bg-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 22%;
+      opacity: 0.34;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .salon-bg-img.missing {
+      display: none;
+    }
+
+    .climate-layer {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .temp-pills {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .temp-pill {
+      background: rgba(15, 23, 42, 0.84);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(10px);
+      border-radius: 14px;
+      padding: 10px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+    }
+
+    .temp-pill strong {
+      font-size: 15px;
+    }
+
+    .comfort-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 26px;
+    }
+
+    .comfort-btn {
+      position: relative;
+      border-radius: 16px;
+      padding: 14px 12px;
+      background: rgba(15, 23, 42, 0.82);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(10px);
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 8px;
+      cursor: pointer;
+      text-align: left;
+      transition: transform 0.12s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .comfort-btn:active {
+      transform: scale(0.97);
+    }
+
+    .comfort-btn.on {
+      background: linear-gradient(145deg, rgba(29, 78, 216, 0.9), rgba(30, 58, 138, 0.92));
+      border-color: rgba(147, 197, 253, 0.55);
+      box-shadow: 0 8px 20px rgba(29, 78, 216, 0.35);
+    }
+
+    .comfort-top {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .led-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: rgba(148, 163, 184, 0.45);
+    }
+
+    .comfort-btn.on .led-dot {
+      background: #4ade80;
+      box-shadow: 0 0 10px #4ade80;
+    }
+
+    .comfort-title {
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+
+    .comfort-state {
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .comfort-btn.on .comfort-state {
+      color: #dbeafe;
+    }
+
+    .thermo-card {
+      margin-top: 8px;
+      background: rgba(15, 23, 42, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(12px);
+      border-radius: 18px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .thermo-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+
+    .switch-btn {
+      width: 48px;
+      height: 28px;
+      border-radius: 999px;
+      border: none;
+      background: #334155;
+      position: relative;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .switch-btn.on {
+      background: #22c55e;
+    }
+
+    .switch-knob {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #fff;
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      transition: transform 0.2s ease;
+    }
+
+    .switch-btn.on .switch-knob {
+      transform: translateX(20px);
+    }
+
+    .thermo-controls {
+      display: grid;
+      grid-template-columns: 56px 1fr 56px;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .step-btn {
+      height: 46px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: rgba(30, 41, 59, 0.9);
+      color: var(--text);
+      font-size: 22px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .step-btn:active {
+      transform: scale(0.96);
+    }
+
+    .target-display {
+      text-align: center;
+      font-size: 26px;
+      font-weight: 800;
+    }
+
+    .comfort-main-btn {
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: 15px;
+      border: none;
+      font-size: 13.5px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      color: #fff;
+      cursor: pointer;
+      background: linear-gradient(145deg, #2563eb 0%, #1d4ed8 100%);
+      box-shadow: 0 10px 22px rgba(37, 99, 235, 0.35);
+    }
+
+    .comfort-main-btn.stop-mode {
+      background: linear-gradient(145deg, #e11d48 0%, #9f1239 100%);
+      box-shadow: 0 10px 22px rgba(225, 29, 72, 0.35);
+    }
+
     .seg-bar {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 5px;
       background: var(--panel);
       border: 1px solid var(--line);
       border-radius: 13px;
@@ -293,12 +542,12 @@
     }
 
     .seg-btn {
-      padding: 8px 6px;
+      padding: 8px 4px;
       border: none;
       border-radius: 10px;
       background: transparent;
       color: var(--muted);
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 600;
       cursor: pointer;
     }
@@ -427,7 +676,7 @@
       backdrop-filter: blur(16px);
       border-top: 1px solid var(--line);
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(5, 1fr);
       z-index: 20;
     }
 
@@ -440,7 +689,7 @@
       align-items: center;
       justify-content: center;
       gap: 4px;
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 500;
       cursor: pointer;
     }
@@ -479,6 +728,15 @@
   <!-- ВКЛАДКА 1: ГЛАВНАЯ -->
   <div id="page-home" class="tab-page active" style="padding: 0 0 12px 0;">
     <section class="hero">
+      <img
+        id="heroCarImg"
+        class="hero-img"
+        src="./jetour.png"
+        alt="Jetour X70 Plus"
+        onerror="this.classList.add('missing')"
+      />
+      <div class="hero-scrim"></div>
+
       <div class="header-row">
         <div>
           <div class="car-title">
@@ -569,16 +827,12 @@
           <span id="tileEngineLbl">Запустить двигатель</span>
         </button>
 
-        <button class="tile" onclick="toggleBox('climateBox')">
+        <button class="tile" onclick="switchTab('climate')">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M9.59 4.59A2 2 0 1 1 11 8H2m10.59 11.41A2 2 0 1 0 14 16H2m15.73-8.27A2.5 2.5 0 1 1 19.5 12H2"></path>
           </svg>
           <span>Климат</span>
         </button>
-      </div>
-
-      <div id="climateBox" class="detail-box">
-        Салон: <strong id="boxCabin">--°C</strong> · Двигатель: <strong id="boxEngine">--°C</strong>
       </div>
 
       <div class="info-card" onclick="toggleBox('geoBox')">
@@ -624,7 +878,107 @@
     </main>
   </div>
 
-  <!-- ВКЛАДКА 2: УПРАВЛЕНИЕ -->
+  <!-- ВКЛАДКА 2: КЛИМАТ -->
+  <div id="page-climate" class="tab-page">
+    <div class="page-title">Умный комфорт</div>
+    <div class="page-sub">Салон Jetour X70 Plus · параметры обогрева и автозапуска</div>
+
+    <div class="climate-stage">
+      <img
+        id="salonBgImg"
+        class="salon-bg-img"
+        src="./salon.png"
+        alt="Салон Jetour X70 Plus"
+        onerror="this.classList.add('missing')"
+      />
+
+      <div class="climate-layer">
+        <div class="temp-pills">
+          <div class="temp-pill">
+            <span>Салон</span>
+            <strong id="climCabin">--°C</strong>
+          </div>
+          <div class="temp-pill">
+            <span>Двигатель</span>
+            <strong id="climEngine">--°C</strong>
+          </div>
+        </div>
+
+        <div class="comfort-grid">
+          <button id="btn-wheel" class="comfort-btn on" onclick="toggleZone('wheel')">
+            <div class="comfort-top">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="9"></circle>
+                <circle cx="12" cy="12" r="2"></circle>
+                <line x1="12" y1="14" x2="12" y2="21"></line>
+                <line x1="3.5" y1="10" x2="10" y2="11.5"></line>
+                <line x1="20.5" y1="10" x2="14" y2="11.5"></line>
+              </svg>
+              <span class="led-dot"></span>
+            </div>
+            <div class="comfort-title">Обогрев руля</div>
+            <div id="lbl-wheel" class="comfort-state">Включено</div>
+          </button>
+
+          <button id="btn-windshield" class="comfort-btn on" onclick="toggleZone('windshield')">
+            <div class="comfort-top">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M4 17l3-9h10l3 9"></path>
+                <path d="M8 12h8"></path>
+                <path d="M9 20h6"></path>
+              </svg>
+              <span class="led-dot"></span>
+            </div>
+            <div class="comfort-title">Лобовое стекло</div>
+            <div id="lbl-windshield" class="comfort-state">Включено</div>
+          </button>
+
+          <button id="btn-seat" class="comfort-btn on" onclick="toggleZone('seat')">
+            <div class="comfort-top">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M7 5v8l7 2v5"></path>
+                <path d="M5 13h9l3 7"></path>
+              </svg>
+              <span class="led-dot"></span>
+            </div>
+            <div class="comfort-title">Обогрев сиденья</div>
+            <div id="lbl-seat" class="comfort-state">Включено</div>
+          </button>
+
+          <button id="btn-hvac" class="comfort-btn" onclick="toggleZone('hvac')">
+            <div class="comfort-top">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"></path>
+              </svg>
+              <span class="led-dot"></span>
+            </div>
+            <div class="comfort-title">Климат-контроль</div>
+            <div id="lbl-hvac" class="comfort-state">Выключено</div>
+          </button>
+        </div>
+
+        <div class="thermo-card">
+          <div class="thermo-head">
+            <span>Температура °C</span>
+            <button id="thermoSwitch" class="switch-btn on" onclick="toggleThermoSwitch()" aria-label="Переключатель температуры">
+              <span class="switch-knob"></span>
+            </button>
+          </div>
+          <div class="thermo-controls">
+            <button class="step-btn" onclick="stepTargetTemp(-1)">−</button>
+            <div id="targetTempVal" class="target-display">24°</div>
+            <button class="step-btn" onclick="stepTargetTemp(1)">+</button>
+          </div>
+        </div>
+
+        <button id="comfortActionBtn" class="comfort-main-btn" onclick="toggleEngine()">
+          ЗАПУСТИТЬ УМНЫЙ КОМФОРТ
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ВКЛАДКА 3: УПРАВЛЕНИЕ -->
   <div id="page-control" class="tab-page">
     <div class="page-title">Управление</div>
     <div class="page-sub">Прямые команды через StarLine WebAPI</div>
@@ -655,15 +1009,16 @@
     </button>
   </div>
 
-  <!-- ВКЛАДКА 3: СТАТИСТИКА -->
+  <!-- ВКЛАДКА 4: СТАТИСТИКА -->
   <div id="page-stats" class="tab-page">
     <div class="page-title">Статистика и пробег</div>
-    <div class="page-sub">Пробег по дням, неделям и месяцам + авторасчёт топлива</div>
+    <div class="page-sub">Пробег, бензин и сумма по дням, неделям, месяцам и годам</div>
 
     <div class="seg-bar">
       <button id="seg-day" class="seg-btn active" onclick="setPeriod('day')">День</button>
       <button id="seg-week" class="seg-btn" onclick="setPeriod('week')">Неделя</button>
       <button id="seg-month" class="seg-btn" onclick="setPeriod('month')">Месяц</button>
+      <button id="seg-year" class="seg-btn" onclick="setPeriod('year')">Год</button>
     </div>
 
     <div class="mileage-hero">
@@ -727,7 +1082,7 @@
     </div>
   </div>
 
-  <!-- ВКЛАДКА 4: НАСТРОЙКИ -->
+  <!-- ВКЛАДКА 5: НАСТРОЙКИ -->
   <div id="page-settings" class="tab-page">
     <div class="page-title">Настройки</div>
     <div class="page-sub">Параметры автомобиля, расхода топлива и доступа</div>
@@ -777,13 +1132,19 @@
 
   <nav class="bottom-nav">
     <button class="nav-btn active" data-tab="home" onclick="switchTab('home')">
-      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
         <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
       </svg>
       <span>Главная</span>
     </button>
+    <button class="nav-btn" data-tab="climate" onclick="switchTab('climate')">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M9.59 4.59A2 2 0 1 1 11 8H2m10.59 11.41A2 2 0 1 0 14 16H2m15.73-8.27A2.5 2.5 0 1 1 19.5 12H2"></path>
+      </svg>
+      <span>Климат</span>
+    </button>
     <button class="nav-btn" data-tab="control" onclick="switchTab('control')">
-      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
         <line x1="4" y1="21" x2="4" y2="14"></line>
         <line x1="4" y1="10" x2="4" y2="3"></line>
         <line x1="12" y1="21" x2="12" y2="12"></line>
@@ -794,7 +1155,7 @@
       <span>Управление</span>
     </button>
     <button class="nav-btn" data-tab="stats" onclick="switchTab('stats')">
-      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
         <line x1="18" y1="20" x2="18" y2="10"></line>
         <line x1="12" y1="20" x2="12" y2="4"></line>
         <line x1="6" y1="20" x2="6" y2="14"></line>
@@ -802,7 +1163,7 @@
       <span>Статистика</span>
     </button>
     <button class="nav-btn" data-tab="settings" onclick="switchTab('settings')">
-      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
         <circle cx="12" cy="12" r="3"></circle>
         <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
       </svg>
@@ -814,6 +1175,7 @@
     const BACKEND_URL = "https://script.google.com/macros/s/AKfycbwBGWhA7FL4qNTNl8borEfUHfmnv0O-bsR_Ld3vgEUqtyx7tMZ338HOUa0uiQwtx9xeaw/exec";
     const STORAGE_KEY = "starline_app_access_key";
     const CONSUMPTION_KEY = "starline_fuel_consumption";
+    const CLIMATE_PREFS_KEY = "starline_climate_prefs_v1";
 
     const tg = window.Telegram && window.Telegram.WebApp;
     const hasInitData = Boolean(tg && tg.initData && String(tg.initData).trim().length > 0);
@@ -833,6 +1195,22 @@
 
     document.getElementById("setConsumption").textContent = `${getConsumption().toFixed(1)} л`;
 
+    let climatePrefs = {
+      wheel: true,
+      windshield: true,
+      seat: true,
+      hvac: false,
+      thermoOn: true,
+      targetTemp: 24
+    };
+
+    try {
+      const savedClim = JSON.parse(localStorage.getItem(CLIMATE_PREFS_KEY) || "null");
+      if (savedClim && typeof savedClim === "object") {
+        climatePrefs = Object.assign(climatePrefs, savedClim);
+      }
+    } catch (e) {}
+
     let state = {
       armed: true,
       ign: false,
@@ -851,6 +1229,55 @@
       toastTimer = setTimeout(() => el.classList.remove("show"), 3200);
     }
 
+    function saveClimatePrefs() {
+      localStorage.setItem(CLIMATE_PREFS_KEY, JSON.stringify(climatePrefs));
+      renderClimateUI();
+    }
+
+    function renderClimateUI() {
+      ["wheel", "windshield", "seat", "hvac"].forEach((zone) => {
+        const active = Boolean(climatePrefs[zone]);
+        const btn = document.getElementById(`btn-${zone}`);
+        const lbl = document.getElementById(`lbl-${zone}`);
+        if (btn) btn.classList.toggle("on", active);
+        if (lbl) lbl.textContent = active ? "Включено" : "Выключено";
+      });
+
+      const sw = document.getElementById("thermoSwitch");
+      if (sw) sw.classList.toggle("on", Boolean(climatePrefs.thermoOn));
+
+      const tVal = document.getElementById("targetTempVal");
+      if (tVal) tVal.textContent = `${climatePrefs.targetTemp}°`;
+
+      const mainBtn = document.getElementById("comfortActionBtn");
+      if (mainBtn) {
+        if (state.ign) {
+          mainBtn.textContent = "ВЫКЛЮЧИТЬ УМНЫЙ КОМФОРТ";
+          mainBtn.classList.add("stop-mode");
+        } else {
+          mainBtn.textContent = "ЗАПУСТИТЬ УМНЫЙ КОМФОРТ";
+          mainBtn.classList.remove("stop-mode");
+        }
+      }
+    }
+
+    function toggleZone(zone) {
+      climatePrefs[zone] = !climatePrefs[zone];
+      saveClimatePrefs();
+      showToast(`Зона «${zone}»: ${climatePrefs[zone] ? "включено" : "выключено"}`);
+    }
+
+    function toggleThermoSwitch() {
+      climatePrefs.thermoOn = !climatePrefs.thermoOn;
+      saveClimatePrefs();
+    }
+
+    function stepTargetTemp(delta) {
+      const next = Math.min(32, Math.max(16, Number(climatePrefs.targetTemp || 24) + delta));
+      climatePrefs.targetTemp = next;
+      saveClimatePrefs();
+    }
+
     function switchTab(tabName) {
       document.querySelectorAll(".tab-page").forEach((p) => p.classList.remove("active"));
       document.querySelectorAll(".nav-btn").forEach((b) => b.classList.remove("active"));
@@ -861,11 +1288,14 @@
       if (tabName === "stats" && state.lastDevice) {
         renderStats(state.lastDevice, state.mileageStats);
       }
+      if (tabName === "climate") {
+        renderClimateUI();
+      }
     }
 
     function setPeriod(p) {
       state.period = p;
-      ["day", "week", "month"].forEach((k) => {
+      ["day", "week", "month", "year"].forEach((k) => {
         document.getElementById(`seg-${k}`).classList.toggle("active", k === p);
       });
       if (state.lastDevice) {
@@ -952,6 +1382,12 @@
         keyStr = stats.monthKey || "—";
         histMap = stats.historyMonths || {};
         fuelObj = stats.monthFuel || { liters: 0, cost: 0 };
+      } else if (p === "year") {
+        val = Number(stats.yearKm || 0);
+        title = "Пробег за год";
+        keyStr = stats.yearKey || "—";
+        histMap = stats.historyYears || {};
+        fuelObj = stats.yearFuel || { liters: 0, cost: 0 };
       } else {
         val = Number(stats.dayKm || 0);
       }
@@ -966,7 +1402,7 @@
       document.getElementById("periodKeyLabel").textContent =
         `${grade} · ${price} ₸/л · ${Number(fuelObj.liters || 0).toFixed(1)} л (~${Number(fuelObj.cost || 0).toLocaleString("ru-RU")} ₸)`;
 
-      const keys = Object.keys(histMap).sort().reverse().slice(0, 7);
+      const keys = Object.keys(histMap).sort().reverse().slice(0, 12);
       const listEl = document.getElementById("mileageHistoryList");
       if (!keys.length) {
         listEl.innerHTML = '<span style="color: var(--muted);">Пока нет зафиксированных поездок</span>';
@@ -1051,8 +1487,8 @@
       document.getElementById("ignMain").textContent = isRunning ? "Двигатель запущен" : "Двигатель выкл";
       document.getElementById("cabinMain").textContent = cabinStr;
       document.getElementById("engTempSub").textContent = `ДВС ${engStr}`;
-      document.getElementById("boxCabin").textContent = cabinStr;
-      document.getElementById("boxEngine").textContent = engStr;
+      document.getElementById("climCabin").textContent = cabinStr;
+      document.getElementById("climEngine").textContent = engStr;
 
       document.getElementById("tileClose").classList.toggle("active-red", isArmed);
       document.getElementById("tileOpen").classList.toggle("active-green", !isArmed);
@@ -1073,6 +1509,7 @@
       document.getElementById("connDot").classList.remove("off");
       document.getElementById("connText").textContent = "Подключен";
 
+      renderClimateUI();
       renderStats(dev, state.mileageStats);
     }
 
@@ -1155,6 +1592,7 @@
       }
     }
 
+    renderClimateUI();
     fetchStatus(false);
   </script>
 </body>
