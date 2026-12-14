@@ -1,65 +1,4 @@
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#090b10" />
-  <meta name="mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="Jetour 820ARJ01" />
-  <link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png" />
-  <link rel="shortcut icon" type="image/png" href="./icon-512.png" />
-  <link rel="apple-touch-icon" sizes="512x512" href="./icon-512.png" />
-  <link
-    id="pwaManifest"
-    rel="manifest"
-    href="data:application/manifest+json,%7B%22name%22%3A%22Jetour%20X70%20Plus%22%2C%22short_name%22%3A%22Jetour%20820ARJ01%22%2C%22start_url%22%3A%22.%2F%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23090b10%22%2C%22theme_color%22%3A%22%23090b10%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22.%2Ficon-512.png%22%2C%22sizes%22%3A%22512x512%22%2C%22type%22%3A%22image%2Fpng%22%7D%5D%7D"
-  />
-  <title>Jetour X70 Plus</title>
-  <script src="https://telegram.org/js/telegram-web-app.js"></script>
-  <style>
-    :root {
-      --bg: #090b10;
-      --panel: rgba(20, 24, 34, 0.88);
-      --panel-2: rgba(27, 32, 45, 0.95);
-      --line: rgba(255, 255, 255, 0.09);
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --red-1: #e11d48;
-      --red-2: #881337;
-      --red-soft: rgba(225, 29, 72, 0.24);
-      --red-border: rgba(251, 113, 133, 0.45);
-      --green: #22c55e;
-    }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      -webkit-tap-highlight-color: transparent;
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Segoe UI", Roboto, sans-serif;
-    }
-
-    body {
-      background: var(--bg);
-      color: var(--text);
-      min-height: 100vh;
-      padding-bottom: 84px;
-      overflow-x: hidden;
-    }
-
-    button,
-    .tile,
-    .comfort-btn,
-    .step-btn,
-    .comfort-main-btn,
-    .action-list-btn,
-    .ctrl-card,
-    .map-link-btn,
-    .info-card,
-    .icon-circle,
-    .nav-btn,
     .seg-btn,
     .switch-btn {
       user-select: none;
@@ -1059,7 +998,7 @@
 
     <main class="content">
       <div class="tiles">
-        <button id="tileClose" class="tile active-red" onclick="sendCmd('arm', 'Поставить на охрану?')">
+        <button id="tileClose" class="tile active-red" onclick="sendCmd('arm')">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <rect x="3" y="11" width="18" height="11" rx="2"></rect>
             <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
@@ -1067,7 +1006,7 @@
           <span>Закрыть</span>
         </button>
 
-        <button id="tileOpen" class="tile" onclick="sendCmd('disarm', 'Снять с охраны?')">
+        <button id="tileOpen" class="tile" onclick="sendCmd('disarm')">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <rect x="3" y="11" width="18" height="11" rx="2"></rect>
             <path d="M7 11V7a5 5 0 0 1 9.9-1"></path>
@@ -1277,7 +1216,7 @@
     </div>
 
     <div class="ctrl-grid">
-      <button class="ctrl-card success" onclick="sendCmd('ign_start', 'Запустить двигатель автомобиля?')">
+      <button class="ctrl-card success" onclick="sendCmd('ign_start')">
         <div class="ctrl-top">
           <div class="ctrl-ico">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -1293,7 +1232,7 @@
         </div>
       </button>
 
-      <button class="ctrl-card danger" onclick="sendCmd('ign_stop', 'Остановить двигатель?')">
+      <button class="ctrl-card danger" onclick="sendCmd('ign_stop')">
         <div class="ctrl-top">
           <div class="ctrl-ico">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -1308,7 +1247,7 @@
         </div>
       </button>
 
-      <button class="ctrl-card" onclick="sendCmd('arm', 'Поставить автомобиль на охрану?')">
+      <button class="ctrl-card" onclick="sendCmd('arm')">
         <div class="ctrl-top">
           <div class="ctrl-ico">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -1324,7 +1263,7 @@
         </div>
       </button>
 
-      <button class="ctrl-card" onclick="sendCmd('disarm', 'Снять автомобиль с охраны?')">
+      <button class="ctrl-card" onclick="sendCmd('disarm')">
         <div class="ctrl-top">
           <div class="ctrl-ico">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -2056,29 +1995,25 @@
       });
     }
 
-    function sendCmd(cmd, question) {
-      if (state.busy) return;
-      const extra = (cmd === "ign_start") ? { comfortPrefs } : {};
-      const run = () => {
-        showToast("Отправка команды...");
-        callBackend(cmd, (res) => {
-          const info = res && res.result ? JSON.stringify(res.result.response || res.result) : "ok";
-          showToast("Ответ: " + info.slice(0, 120));
-          setTimeout(() => fetchStatus(false), 3500);
-        }, extra);
-      };
-      if (hasInitData && tg && tg.showConfirm) {
-        tg.showConfirm(question, (ok) => { if (ok) run(); });
-      } else {
-        run();
+    function sendCmd(cmd) {
+      if (state.busy) {
+        showToast("Команда уже выполняется...");
+        return;
       }
+      const extra = (cmd === "ign_start") ? { comfortPrefs: climatePrefs, comfort_prefs: climatePrefs } : {};
+      showToast("Отправка команды...");
+      callBackend(cmd, (res) => {
+        const info = res && res.result ? JSON.stringify(res.result.response || res.result) : "ok";
+        showToast("Ответ: " + info.slice(0, 120));
+        setTimeout(() => fetchStatus(false), 3500);
+      }, extra);
     }
 
     function toggleEngine() {
       if (state.ign) {
-        sendCmd("ign_stop", "Остановить двигатель?");
+        sendCmd("ign_stop");
       } else {
-        sendCmd("ign_start", "Запустить двигатель автомобиля?");
+        sendCmd("ign_start");
       }
     }
 
