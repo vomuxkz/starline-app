@@ -3,21 +3,22 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#07090e" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Jetour 820ARJ01" />
   <title>Jetour X70 Plus · StarLine</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
     :root {
       --bg: #07090e;
       --surface: rgba(18, 22, 32, 0.78);
-      --surface-2: rgba(27, 33, 47, 0.9);
       --border: rgba(255, 255, 255, 0.08);
       --border-strong: rgba(255, 255, 255, 0.15);
       --text: #f8fafc;
       --muted: #8a94a8;
       --emerald: #10b981;
       --emerald-soft: rgba(16, 185, 129, 0.14);
-      --crimson: #e11d48;
-      --amber: #f59e0b;
     }
 
     * {
@@ -49,7 +50,6 @@
         var(--bg);
     }
 
-    /* Top bar */
     .top-bar {
       display: flex;
       align-items: center;
@@ -113,7 +113,6 @@
       color: #fcd34d;
     }
 
-    /* Stage */
     .stage {
       position: relative;
       display: flex;
@@ -162,6 +161,9 @@
     .plate-wrap {
       margin-top: 2px;
       z-index: 3;
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
 
     .kz-plate {
@@ -197,7 +199,18 @@
       font-size: 8.5px;
       font-weight: 900;
       line-height: 1.05;
-      letter-spacing: 0;
+    }
+
+    .key-btn {
+      height: 26px;
+      padding: 0 9px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
     }
 
     .status-center {
@@ -222,7 +235,6 @@
       margin-top: 3px;
     }
 
-    /* Telemetry cards */
     .cards {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -269,7 +281,6 @@
       font-weight: 500;
     }
 
-    /* Buttons */
     .actions {
       display: flex;
       flex-direction: column;
@@ -432,41 +443,26 @@
           </radialGradient>
         </defs>
 
-        <!-- Headlight beam when running -->
         <polygon class="beam" points="396,98 456,82 456,134 394,112" fill="url(#beamCone)"/>
-
-        <!-- Ground shadow -->
         <ellipse cx="230" cy="168" rx="194" ry="13" fill="rgba(0,0,0,0.78)"/>
-
-        <!-- Roof rails -->
         <path d="M138 39 C175 35, 225 35, 265 39" stroke="rgba(226,232,240,0.35)" stroke-width="3.2" stroke-linecap="round"/>
 
-        <!-- SUV body silhouette (Jetour X70 Plus proportions) -->
         <path d="M40 126 C38 105, 48 92, 74 86 L124 48 C146 35, 184 34, 256 37 C298 39, 332 54, 368 84 C396 89, 412 99, 412 120 L410 137 C410 144, 404 148, 393 148 L368 148 C368 122, 347 103, 321 103 C295 103, 274 122, 274 148 L154 148 C154 122, 133 103, 107 103 C81 103, 60 122, 60 148 L48 148 C42 148, 40 141, 40 126 Z" fill="url(#paintMetal)" stroke="rgba(255,255,255,0.24)" stroke-width="1.5"/>
 
-        <!-- Lower cladding & side skirt -->
         <path d="M62 142 L152 142 M276 142 L366 142 M154 134 L274 134" stroke="rgba(15,23,42,0.9)" stroke-width="6" stroke-linecap="round"/>
-
-        <!-- Beltline highlight -->
         <path d="M74 87 L384 87" stroke="url(#paintHighlight)" stroke-width="1.4"/>
 
-        <!-- Greenhouse / Windows -->
         <path d="M128 50 L180 42 L252 43 C288 45, 318 58, 348 83 L112 83 Z" fill="url(#cabinGlass)" stroke="rgba(255,255,255,0.18)" stroke-width="1.2"/>
         <line x1="216" y1="43" x2="216" y2="83" stroke="rgba(10,14,23,0.9)" stroke-width="4.5"/>
         <line x1="282" y1="45" x2="294" y2="83" stroke="rgba(10,14,23,0.85)" stroke-width="3.5"/>
 
-        <!-- Door handles -->
         <rect x="166" y="96" width="20" height="4" rx="2" fill="rgba(248,250,252,0.35)"/>
         <rect x="236" y="96" width="20" height="4" rx="2" fill="rgba(248,250,252,0.35)"/>
 
-        <!-- Taillight -->
         <path d="M43 94 L68 92 L66 104 L42 105 Z" fill="#ef4444"/>
         <path d="M44 95 L67 93 L66 97 L43 98 Z" fill="#fecaca" opacity="0.65"/>
-
-        <!-- Headlight -->
         <path id="headlightPath" d="M374 96 L405 101 L398 111 L370 105 Z" fill="#e2e8f0"/>
 
-        <!-- Front Wheel -->
         <g>
           <circle cx="107" cy="148" r="31" fill="#090b10" stroke="#283042" stroke-width="4.5"/>
           <circle cx="107" cy="148" r="20" fill="url(#alloyDisc)" stroke="#94a3b8" stroke-width="1.4"/>
@@ -474,7 +470,6 @@
           <path d="M107 130 L107 166 M91 139 L123 157 M123 139 L91 157" stroke="#64748b" stroke-width="1.5" stroke-linecap="round"/>
         </g>
 
-        <!-- Rear Wheel -->
         <g>
           <circle cx="321" cy="148" r="31" fill="#090b10" stroke="#283042" stroke-width="4.5"/>
           <circle cx="321" cy="148" r="20" fill="url(#alloyDisc)" stroke="#94a3b8" stroke-width="1.4"/>
@@ -492,6 +487,7 @@
           <span style="font-size: 7px; letter-spacing: 0;">01</span>
         </span>
       </div>
+      <button id="btnKey" class="key-btn" onclick="changeAppKey()" title="Ключ доступа вне Telegram" style="display: none;">Ключ</button>
     </div>
 
     <div class="status-center">
@@ -563,13 +559,20 @@
 
   <script>
     const BACKEND_URL = "https://script.google.com/macros/s/AKfycbwBGWhA7FL4qNTNl8borEfUHfmnv0O-bsR_Ld3vgEUqtyx7tMZ338HOUa0uiQwtx9xeaw/exec";
+    const STORAGE_KEY = "starline_app_access_key";
 
     const tg = window.Telegram && window.Telegram.WebApp;
+    const hasTelegramInitData = Boolean(tg && tg.initData && String(tg.initData).trim().length > 0);
+
     if (tg) {
       tg.ready();
       tg.expand();
       if (tg.setHeaderColor) tg.setHeaderColor("#07090e");
       if (tg.setBackgroundColor) tg.setBackgroundColor("#07090e");
+    }
+
+    if (!hasTelegramInitData) {
+      document.getElementById("btnKey").style.display = "inline-flex";
     }
 
     let state = { armed: true, ign: false, busy: false };
@@ -580,7 +583,43 @@
       el.textContent = msg;
       el.classList.add("show");
       if (toastTimer) clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => el.classList.remove("show"), 3000);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 3200);
+    }
+
+    function getSavedKey() {
+      try {
+        return String(localStorage.getItem(STORAGE_KEY) || "").trim();
+      } catch (e) {
+        return "";
+      }
+    }
+
+    function saveKey(val) {
+      try {
+        if (val) {
+          localStorage.setItem(STORAGE_KEY, val);
+        } else {
+          localStorage.removeItem(STORAGE_KEY);
+        }
+      } catch (e) {}
+    }
+
+    function promptForKey(forcePrompt = false) {
+      const current = getSavedKey();
+      if (current && !forcePrompt) return current;
+      const entered = window.prompt("Введите ключ доступа (APP_ACCESS_KEY) для запуска вне Telegram:", current || "");
+      if (entered === null) return "";
+      const clean = String(entered).trim();
+      saveKey(clean);
+      return clean;
+    }
+
+    function changeAppKey() {
+      const updated = promptForKey(true);
+      if (updated) {
+        showToast("Ключ сохранён, обновляем данные...");
+        fetchStatus(false);
+      }
     }
 
     function setBusy(isBusy) {
@@ -668,11 +707,21 @@
     }
 
     async function callBackend(action, onSuccess) {
-      const initData = (tg && tg.initData) || "";
-      if (!initData) {
-        document.getElementById("connDot").classList.add("offline");
-        showToast("Откройте мини-приложение через кнопку бота в Telegram");
-        return;
+      const bodyPayload = { action };
+
+      if (hasTelegramInitData) {
+        bodyPayload.initData = String(tg.initData).trim();
+      } else {
+        let appKey = getSavedKey();
+        if (!appKey) {
+          appKey = promptForKey(true);
+        }
+        if (!appKey) {
+          document.getElementById("connDot").classList.add("offline");
+          showToast("Укажите ключ доступа для запуска вне Telegram");
+          return;
+        }
+        bodyPayload.appKey = appKey;
       }
 
       setBusy(true);
@@ -680,7 +729,7 @@
         const resp = await fetch(BACKEND_URL, {
           method: "POST",
           headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify({ initData, action })
+          body: JSON.stringify(bodyPayload)
         });
         const res = await resp.json();
         setBusy(false);
