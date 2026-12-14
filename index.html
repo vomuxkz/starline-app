@@ -307,7 +307,6 @@
       margin-bottom: 4px;
     }
 
-    /* ВКЛАДКА КЛИМАТ — ЕДИНЫЙ СТИЛЬ + РУБИНОВЫЙ АКЦЕНТ */
     .climate-stage {
       position: relative;
       border-radius: 20px;
@@ -1032,7 +1031,7 @@
   <!-- ВКЛАДКА 4: СТАТИСТИКА -->
   <div id="page-stats" class="tab-page">
     <div class="page-title">Статистика и пробег</div>
-    <div class="page-sub">Пробег, бензин и сумма по дням, неделям, месяцам и годам</div>
+    <div class="page-sub">Пробег, бензин АИ-92 и сумма по дням, неделям, месяцам и годам</div>
 
     <div class="seg-bar">
       <button id="seg-day" class="seg-btn active" onclick="setPeriod('day')">День</button>
@@ -1125,7 +1124,7 @@
         <span id="setConsumption" class="kv-val">11.0 л</span>
       </div>
       <div class="kv-row">
-        <span class="kv-label">Цена бензина (авто)</span>
+        <span class="kv-label">Цена АИ-92 (на сегодня)</span>
         <span id="setFuelPrice" class="kv-val">—</span>
       </div>
       <div class="kv-row">
@@ -1420,7 +1419,7 @@
       document.getElementById("periodMileageVal").textContent = `${val.toFixed(1)} км`;
       document.getElementById("totalMileageVal").textContent = `${Number(stats.totalKm || 0).toFixed(1)} км`;
       document.getElementById("periodKeyLabel").textContent =
-        `${grade} · ${price} ₸/л · ${Number(fuelObj.liters || 0).toFixed(1)} л (~${Number(fuelObj.cost || 0).toLocaleString("ru-RU")} ₸)`;
+        `${grade} · сегодня ${price} ₸/л · ${Number(fuelObj.liters || 0).toFixed(1)} л (~${Number(fuelObj.cost || 0).toLocaleString("ru-RU")} ₸)`;
 
       const keys = Object.keys(histMap).sort().reverse().slice(0, 12);
       const listEl = document.getElementById("mileageHistoryList");
@@ -1429,13 +1428,14 @@
         return;
       }
 
-      const cons = Number(stats.fuelConsumption || getConsumption());
       listEl.innerHTML = keys
         .map((k) => {
-          const km = Number(histMap[k] || 0);
-          const liters = ((km * cons) / 100).toFixed(1);
-          const cost = Math.round(Number(liters) * price).toLocaleString("ru-RU");
-          return `<div style="display:flex;justify-content:space-between;"><span style="color:var(--muted);">${k}</span><strong>${km.toFixed(1)} км · ${liters} л (~${cost} ₸)</strong></div>`;
+          const entry = histMap[k];
+          const km = typeof entry === "object" ? Number(entry.km || 0) : Number(entry || 0);
+          const liters = typeof entry === "object" ? Number(entry.liters || 0) : 0;
+          const cost = typeof entry === "object" ? Math.round(Number(entry.cost || 0)) : 0;
+          const dayPriceTag = typeof entry === "object" && entry.price ? ` · ${entry.price}₸` : "";
+          return `<div style="display:flex;justify-content:space-between;"><span style="color:var(--muted);">${k}${dayPriceTag}</span><strong>${km.toFixed(1)} км · ${liters.toFixed(1)} л (~${cost.toLocaleString("ru-RU")} ₸)</strong></div>`;
         })
         .join("");
     }
