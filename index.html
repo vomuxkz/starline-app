@@ -866,31 +866,6 @@
       font-weight: 700;
     }
 
-    .fin-tabs {
-      display: inline-flex;
-      gap: 4px;
-      background: rgba(9, 11, 16, 0.7);
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      padding: 3px;
-    }
-
-    .fin-tabs button {
-      border: none;
-      background: transparent;
-      color: var(--muted);
-      font-size: 11.5px;
-      font-weight: 600;
-      padding: 5px 8px;
-      border-radius: 8px;
-      cursor: pointer;
-    }
-
-    .fin-tabs button.active {
-      background: var(--panel-2);
-      color: var(--text);
-    }
-
     .fin-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -1475,11 +1450,6 @@
     <div id="financeCard" class="fin-card">
       <div class="fin-head">
         <div class="fin-title">Финансы (Яндекс Про и чеки)</div>
-        <div class="fin-tabs">
-          <button type="button" data-fin="today" class="active" onclick="setFinancePeriod('today')">Сегодня</button>
-          <button type="button" data-fin="week" onclick="setFinancePeriod('week')">Неделя</button>
-          <button type="button" data-fin="month" onclick="setFinancePeriod('month')">Месяц</button>
-        </div>
       </div>
 
       <div class="fin-grid">
@@ -1825,14 +1795,23 @@
       }
     }
 
+    function periodToFinanceKey(p) {
+      if (p === "week") return "week";
+      if (p === "month") return "month";
+      if (p === "year") return "year";
+      return "today";
+    }
+
     function setPeriod(p) {
       state.period = p;
+      state.financePeriod = periodToFinanceKey(p);
       ["day", "week", "month", "year"].forEach((k) => {
         document.getElementById(`seg-${k}`).classList.toggle("active", k === p);
       });
       if (state.lastDevice) {
         renderStats(state.lastDevice, state.mileageStats);
       }
+      renderFinanceSummary(state.financeSummary);
     }
 
     function fmtKzt(v) {
@@ -1849,25 +1828,43 @@
 
     function renderFinanceSummary(bundle) {
       if (bundle) state.financeSummary = bundle;
-      const p = state.financePeriod || "today";
-      const s = state.financeSummary && state.financeSummary[p];
+      const p = periodToFinanceKey(state.period || state.financePeriod || "today");
+      const fb = state.financeSummary || {};
+      let s = fb[p];
+      let note = "";
+
+      if (!s && p === "year") {
+        s = fb.month || fb.week || fb.today || null;
+        if (s) note = " · показан месяц (в сводке нет year)";
+      }
 
       if (!s) {
         document.getElementById("finMeta").textContent = "Нет сводки по чекам/сменам (проверьте SHEET_ID в GAS)";
         return;
       }
 
-      document.getElementById("finIncomeNet").textContent = fmtKzt(s.incomeNet);
-      document.getElementById("finIncomeGross").textContent = `Грязными: ${fmtKzt(s.incomeGross)}`;
-      document.getElementById("finFuelCost").textContent = fmtKzt(s.fuelCost);
-      document.getElementById("finFuelLiters").textContent = `${Number(s.fuelLiters || 0).toFixed(1)} л`;
-      document.getElementById("finFuelShare").textContent = `${Number(s.fuelSharePct || 0).toFixed(1)}%`;
-      document.getElementById("finNetAfterFuel").textContent = fmtKzt(s.netAfterFuel);
+      const incomeNet = Number(s.incomeNet ?? s.netIncome ?? s.income_net ?? 0);
+      const incomeGross = Number(s.incomeGross ?? s.grossIncome ?? s.income_gross ?? incomeNet);
+      const fuelCost = Number(s.fuelCost ?? s.fuel_cost ?? 0);
+      const fuelLiters = Number(s.fuelLiters ?? s.fuel_liters ?? 0);
+      const netAfterFuel = s.netAfterFuel !== undefined && s.netAfterFuel !== null
+        ? Number(s.netAfterFuel)
+        : (incomeNet - fuelCost);
+      const sharePct = s.fuelSharePct !== undefined && s.fuelSharePct !== null
+        ? Number(s.fuelSharePct)
+        : (incomeNet > 0 ? (fuelCost / incomeNet) * 100 : 0);
 
-      const cons = s.realConsumptionPer100;
+      document.getElementById("finIncomeNet").textContent = fmtKzt(incomeNet);
+      document.getElementById("finIncomeGross").textContent = `Грязными: ${fmtKzt(incomeGross)}`;
+      document.getElementById("finFuelCost").textContent = fmtKzt(fuelCost);
+      document.getElementById("finFuelLiters").textContent = `${fuelLiters.toFixed(1)} л`;
+      document.getElementById("finFuelShare").textContent = `${sharePct.toFixed(1)}%`;
+      document.getElementById("finNetAfterFuel").textContent = fmtKzt(netAfterFuel);
+
+      const cons = s.realConsumptionPer100 ?? s.real_consumption_per_100;
       document.getElementById("finRealCons").textContent =
         cons !== null && cons !== undefined ? `Факт. расход: ~${cons} л/100 км` : "Факт. расход: мало чеков";
-      document.getElementById("finMeta").textContent = `Источник: Google Sheets (${p})`;
+      document.getElementById("finMeta").textContent = `Источник: Google Sheets (${p})${note}`;
     }
 
     function toggleBox(id) {
@@ -2217,7 +2214,8 @@
       if (manual) showToast("Обновляем данные...");
       callBackend("status", (res) => {
         renderUI(res.data, res.mileageStats);
-        renderFinanceSummary(res.financeSummary);
+        const finBundle = res.financeSummary || res.finance || (res.data && res.data.financeSummary) || null;
+        renderFinanceSummary(finBundle);
         if (manual) showToast("Данные обновлены");
       });
     }
