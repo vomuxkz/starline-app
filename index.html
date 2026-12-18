@@ -1,4 +1,63 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#090b10" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Jetour 820ARJ01" />
+  <link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png" />
+  <link rel="shortcut icon" type="image/png" href="./icon-512.png" />
+  <link rel="apple-touch-icon" sizes="512x512" href="./icon-512.png" />
+  <link
+    id="pwaManifest"
+    rel="manifest"
+    href="data:application/manifest+json,%7B%22name%22%3A%22Jetour%20X70%20Plus%22%2C%22short_name%22%3A%22Jetour%20820ARJ01%22%2C%22start_url%22%3A%22.%2F%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23090b10%22%2C%22theme_color%22%3A%22%23090b10%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22.%2Ficon-512.png%22%2C%22sizes%22%3A%22512x512%22%2C%22type%22%3A%22image%2Fpng%22%7D%5D%7D"
+  />
+  <title>Jetour X70 Plus</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    :root {
+      --bg: #090b10;
+      --panel: rgba(20, 24, 34, 0.88);
+      --panel-2: rgba(27, 32, 45, 0.95);
+      --line: rgba(255, 255, 255, 0.09);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --red-1: #e11d48;
+      --red-2: #881337;
+      --red-soft: rgba(225, 29, 72, 0.24);
+      --red-border: rgba(251, 113, 133, 0.45);
+      --green: #22c55e;
+    }
 
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding-bottom: 84px;
+      overflow-x: hidden;
+    }
+
+    button,
+    .tile,
+    .comfort-btn,
+    .step-btn,
+    .comfort-main-btn,
+    .action-list-btn,
+    .ctrl-card,
+    .map-link-btn,
+    .info-card,
     .icon-circle,
     .nav-btn,
     .seg-btn,
