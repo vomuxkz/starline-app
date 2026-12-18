@@ -1,63 +1,4 @@
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#090b10" />
-  <meta name="mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="Jetour 820ARJ01" />
-  <link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png" />
-  <link rel="shortcut icon" type="image/png" href="./icon-512.png" />
-  <link rel="apple-touch-icon" sizes="512x512" href="./icon-512.png" />
-  <link
-    id="pwaManifest"
-    rel="manifest"
-    href="data:application/manifest+json,%7B%22name%22%3A%22Jetour%20X70%20Plus%22%2C%22short_name%22%3A%22Jetour%20820ARJ01%22%2C%22start_url%22%3A%22.%2F%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23090b10%22%2C%22theme_color%22%3A%22%23090b10%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22.%2Ficon-512.png%22%2C%22sizes%22%3A%22512x512%22%2C%22type%22%3A%22image%2Fpng%22%7D%5D%7D"
-  />
-  <title>Jetour X70 Plus</title>
-  <script src="https://telegram.org/js/telegram-web-app.js"></script>
-  <style>
-    :root {
-      --bg: #090b10;
-      --panel: rgba(20, 24, 34, 0.88);
-      --panel-2: rgba(27, 32, 45, 0.95);
-      --line: rgba(255, 255, 255, 0.09);
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --red-1: #e11d48;
-      --red-2: #881337;
-      --red-soft: rgba(225, 29, 72, 0.24);
-      --red-border: rgba(251, 113, 133, 0.45);
-      --green: #22c55e;
-    }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      -webkit-tap-highlight-color: transparent;
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Segoe UI", Roboto, sans-serif;
-    }
-
-    body {
-      background: var(--bg);
-      color: var(--text);
-      min-height: 100vh;
-      padding-bottom: 84px;
-      overflow-x: hidden;
-    }
-
-    button,
-    .tile,
-    .comfort-btn,
-    .step-btn,
-    .comfort-main-btn,
-    .action-list-btn,
-    .ctrl-card,
-    .map-link-btn,
-    .info-card,
     .icon-circle,
     .nav-btn,
     .seg-btn,
@@ -843,6 +784,96 @@
       line-height: 1.45;
     }
 
+    .fin-card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 13px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .fin-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .fin-title {
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .fin-tabs {
+      display: inline-flex;
+      gap: 4px;
+      background: rgba(9, 11, 16, 0.7);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 3px;
+    }
+
+    .fin-tabs button {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 5px 8px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .fin-tabs button.active {
+      background: var(--panel-2);
+      color: var(--text);
+    }
+
+    .fin-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .fin-box {
+      background: rgba(9, 11, 16, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 12px;
+      padding: 10px 11px;
+    }
+
+    .fin-box.accent {
+      border-color: rgba(74, 222, 128, 0.35);
+    }
+
+    .fin-box span {
+      display: block;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .fin-box strong {
+      display: block;
+      font-size: 15px;
+      font-weight: 700;
+      margin-top: 3px;
+    }
+
+    .fin-box small {
+      display: block;
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .fin-meta {
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
     .action-list-btn {
       width: 100%;
       padding: 14px 16px;
@@ -1381,6 +1412,43 @@
       </div>
     </div>
 
+    <!-- ФИНАНСЫ: ЯНДЕКС ПРО И ЧЕКИ -->
+    <div id="financeCard" class="fin-card">
+      <div class="fin-head">
+        <div class="fin-title">Финансы (Яндекс Про и чеки)</div>
+        <div class="fin-tabs">
+          <button type="button" data-fin="today" class="active" onclick="setFinancePeriod('today')">Сегодня</button>
+          <button type="button" data-fin="week" onclick="setFinancePeriod('week')">Неделя</button>
+          <button type="button" data-fin="month" onclick="setFinancePeriod('month')">Месяц</button>
+        </div>
+      </div>
+
+      <div class="fin-grid">
+        <div class="fin-box">
+          <span>Яндекс Про (чистыми)</span>
+          <strong id="finIncomeNet">— ₸</strong>
+          <small id="finIncomeGross">Грязными: — ₸</small>
+        </div>
+        <div class="fin-box">
+          <span>Топливо по чекам</span>
+          <strong id="finFuelCost">— ₸</strong>
+          <small id="finFuelLiters">0.0 л</small>
+        </div>
+        <div class="fin-box">
+          <span>Доля топлива</span>
+          <strong id="finFuelShare">—%</strong>
+          <small id="finRealCons">Факт. расход: —</small>
+        </div>
+        <div class="fin-box accent">
+          <span>Чистый итог</span>
+          <strong id="finNetAfterFuel">— ₸</strong>
+          <small>Доход − чеки</small>
+        </div>
+      </div>
+
+      <div id="finMeta" class="fin-meta">Ожидание данных из таблицы...</div>
+    </div>
+
     <!-- ЁМКОСТЬ С ТОПЛИВОМ В СТАТИСТИКЕ -->
     <div class="fuel-tank-card">
       <div class="fuel-vessel">
@@ -1600,6 +1668,8 @@
       busy: false,
       lastDevice: null,
       mileageStats: null,
+      financeSummary: null,
+      financePeriod: "today",
       period: "day",
       lastCoords: null
     };
@@ -1689,6 +1759,7 @@
       if (btn) btn.classList.add("active");
       if (tabName === "stats" && state.lastDevice) {
         renderStats(state.lastDevice, state.mileageStats);
+        renderFinanceSummary(state.financeSummary);
       }
       if (tabName === "climate") {
         renderClimateUI();
@@ -1703,6 +1774,41 @@
       if (state.lastDevice) {
         renderStats(state.lastDevice, state.mileageStats);
       }
+    }
+
+    function fmtKzt(v) {
+      return `${Math.round(Number(v || 0)).toLocaleString("ru-RU")} ₸`;
+    }
+
+    function setFinancePeriod(period) {
+      state.financePeriod = period;
+      document.querySelectorAll("[data-fin]").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.fin === period);
+      });
+      renderFinanceSummary(state.financeSummary);
+    }
+
+    function renderFinanceSummary(bundle) {
+      if (bundle) state.financeSummary = bundle;
+      const p = state.financePeriod || "today";
+      const s = state.financeSummary && state.financeSummary[p];
+
+      if (!s) {
+        document.getElementById("finMeta").textContent = "Нет сводки по чекам/сменам (проверьте SHEET_ID в GAS)";
+        return;
+      }
+
+      document.getElementById("finIncomeNet").textContent = fmtKzt(s.incomeNet);
+      document.getElementById("finIncomeGross").textContent = `Грязными: ${fmtKzt(s.incomeGross)}`;
+      document.getElementById("finFuelCost").textContent = fmtKzt(s.fuelCost);
+      document.getElementById("finFuelLiters").textContent = `${Number(s.fuelLiters || 0).toFixed(1)} л`;
+      document.getElementById("finFuelShare").textContent = `${Number(s.fuelSharePct || 0).toFixed(1)}%`;
+      document.getElementById("finNetAfterFuel").textContent = fmtKzt(s.netAfterFuel);
+
+      const cons = s.realConsumptionPer100;
+      document.getElementById("finRealCons").textContent =
+        cons !== null && cons !== undefined ? `Факт. расход: ~${cons} л/100 км` : "Факт. расход: мало чеков";
+      document.getElementById("finMeta").textContent = `Источник: Google Sheets (${p})`;
     }
 
     function toggleBox(id) {
@@ -2052,6 +2158,7 @@
       if (manual) showToast("Обновляем данные...");
       callBackend("status", (res) => {
         renderUI(res.data, res.mileageStats);
+        renderFinanceSummary(res.financeSummary);
         if (manual) showToast("Данные обновлены");
       });
     }
